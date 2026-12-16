@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearson Edexcel GCSE Arabic (1AA0) — Paper 4 Writing Past Paper Companion Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hub-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .hub-hero {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hub-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0;
+    }
+
+    .hub-hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.22;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hub-hero-ar {
+      font-family: var(--font-ar, 'Noto Naskh Arabic', serif);
+      font-size: 1.25rem;
+      color: var(--accent);
+      direction: rtl;
+      margin: 0 0 0.35rem;
+      font-weight: 600;
+    }
+
+    .hub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      padding: 0.85rem 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-ring);
+    }
+
+    .hub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hub-search {
+      flex: 1 1 230px;
+      max-width: 340px;
+      padding: 0.48rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-med);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .hub-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-border);
+    }
+
+    .year-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .year-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 0 0.65rem;
+      padding: 0 1.25rem 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .year-heading h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .year-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .paper-grid { grid-template-columns: 1fr; }
+    }
+
+    .paper-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .paper-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .paper-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .tier-badge.higher {
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.28);
+    }
+
+    [data-theme="dark"] .tier-badge.higher {
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.16);
+    }
+
+    .tier-badge.foundation {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    [data-theme="dark"] .tier-badge.foundation {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    .paper-meta {
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      margin: 0.35rem 0 0;
+      padding-left: 0.1rem;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .topic-chip {
+      font-size: 0.75rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 7px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+    }
+
+    .topic-chip strong {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-right: 0.25rem;
+    }
+
+    .paper-card-foot {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .rag-dots {
+      display: inline-flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+
+    .rag-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-med);
+      display: inline-block;
+    }
+    .rag-dot.green { background: #16a34a; }
+    .rag-dot.amber { background: #d97706; }
+    .rag-dot.red { background: #dc2626; }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      transition: opacity 0.14s ease;
+    }
+
+    .open-btn:hover {
+      opacity: 0.9;
+    }
+
+    .hub-features {
+      margin-top: 2rem;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .hub-features h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.96rem;
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 780px) {
+      .feat-grid { grid-template-columns: 1fr; }
+    }
+
+    .feat-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .feat-item strong {
+      display: block;
+      color: var(--ink-primary);
+      margin-bottom: 0.2rem;
+      font-size: 0.83rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--card-bg);
+      border: 1px dashed var(--border-med);
+      border-radius: 14px;
+      color: var(--ink-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">Edexcel</span>
+        <span>GCSE Arabic (1AA0) · Paper 4 Writing Companion Hub</span>
+        <span class="ver-pill">2022 – 2026 · Higher &amp; Foundation</span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-theme" class="btn-ghost" onclick="toggleHubTheme()">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-wrap">
+    <!-- Hero Overview -->
+    <section class="hub-hero">
+      <div class="hub-hero-top" style="margin-bottom:0;">
+        <div>
+          <h1>Pearson Edexcel GCSE Arabic — Paper 4 Writing Hub</h1>
+          <p class="warm-sub" style="margin:0;">
+            Interactive past paper companions for <strong>Summer 2022 – Summer 2026</strong> (Higher <code>1AA0/4H</code> &amp; Foundation <code>1AA0/4F</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="hub-toolbar no-print" aria-label="Filter past papers">
+      <div class="hub-filters">
+        <div class="segmented" role="group" aria-label="Filter by Tier">
+          <button class="mode-btn active" data-tier="all" onclick="setTierFilter('all', this)">All (10)</button>
+          <button class="mode-btn" data-tier="higher" onclick="setTierFilter('higher', this)">Higher 4H (5)</button>
+          <button class="mode-btn" data-tier="foundation" onclick="setTierFilter('foundation', this)">Foundation 4F (5)</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Filter by Year">
+          <button class="mode-btn active" data-year="all" onclick="setYearFilter('all', this)">All Years</button>
+          <button class="mode-btn" data-year="2026" onclick="setYearFilter('2026', this)">2026</button>
+          <button class="mode-btn" data-year="2025" onclick="setYearFilter('2025', this)">2025</button>
+          <button class="mode-btn" data-year="2024" onclick="setYearFilter('2024', this)">2024</button>
+          <button class="mode-btn" data-year="2023" onclick="setYearFilter('2023', this)">2023</button>
+          <button class="mode-btn" data-year="2022" onclick="setYearFilter('2022', this)">2022</button>
+        </div>
+      </div>
+
+      <input
+        id="hub-search"
+        class="hub-search"
+        type="search"
+        placeholder="Search topics (e.g. Eid, environment, restaurant, cinema, Rabat)..."
+        oninput="renderHub()"
+      />
+    </section>
+
+    <!-- Papers Container -->
+    <div id="hub-papers"></div>
+  </main>
+
+  <script>
+    const PAPERS = [
+      // 2026
+      {
+        id: "edexcel-1aa0-4h-jun26",
+        href: "edexcel-1aa0-4h-jun26.html",
+        year: "2026",
+        series: "Summer 2026",
+        tier: "higher",
+        code: "1AA0/4H",
+        title: "June 2026",
+        date: "Tuesday 2 June 2026 · 1h 25m · 60 marks",
+        taskIds: ["q1a", "q1b", "q2a", "q2b", "q3"],
+        topics: [
+          { q: "Q1a", label: "Moving home" },
+          { q: "Q1b", label: "A summer job" },
+          { q: "Q2a", label: "Protecting the environment" },
+          { q: "Q2b", label: "School trips" },
+          { q: "Q3", label: "The history teacher (Translation)" }
+        ]
+      },
+      {
+        id: "edexcel-1aa0-4f-jun26",
+        href: "edexcel-1aa0-4f-jun26.html",
+        year: "2026",
+        series: "Summer 2026",
+        tier: "foundation",
+        code: "1AA0/4F",
+        title: "June 2026",
+        date: "Tuesday 2 June 2026 · 1h 20m · 60 marks",
+        taskIds: ["q1", "q2a", "q2b", "q3a", "q3b", "q4"],
+        topics: [
+          { q: "Q1", label: "At a restaurant (Photo)" },
+          { q: "Q2a", label: "A wedding invitation" },
+          { q: "Q2b", label: "A basketball match" },
+          { q: "Q3a", label: "Moving home" },
+          { q: "Q3b", label: "A summer job" },
+          { q: "Q4", label: "My home town (Translation)" }
+        ]
+      },
+      // 2025
+      {
+        id: "edexcel-1aa0-4h-jun25",
+        href: "edexcel-1aa0-4h-jun25.html",
+        year: "2025",
+        series: "Summer 2025",
+        tier: "higher",
+        code: "1AA0/4H",
+        title: "June 2025",
+        date: "Tuesday 3 June 2025 · 1h 25m · 60 marks",
+        taskIds: ["q1a", "q1b", "q2a", "q2b", "q3"],
+        topics: [
+          { q: "Q1a", label: "Going to the cinema" },
+          { q: "Q1b", label: "Looking after my dog" },
+          { q: "Q2a", label: "Young people & sport" },
+          { q: "Q2b", label: "A job application" },
+          { q: "Q3", label: "Holiday in Oman (Translation)" }
+        ]
+      },
+      {
+        id: "edexcel-1aa0-4f-jun25",
+        href: "edexcel-1aa0-4f-jun25.html",
+        year: "2025",
+        series: "Summer 2025",
+        tier: "foundation",
+        code: "1AA0/4F",
+        title: "June 2025",
+        date: "Tuesday 3 June 2025 · 1h 20m · 60 marks",
+        taskIds: ["q1", "q2a", "q2b", "q3a", "q3b", "q4"],
+        topics: [
+          { q: "Q1", label: "Travel & tourism (Photo)" },
+          { q: "Q2a", label: "Booking a birthday party" },
+          { q: "Q2b", label: "Charity fair" },
+          { q: "Q3a", label: "Going to the cinema" },
+          { q: "Q3b", label: "Looking after my dog" },
+          { q: "Q4", label: "My school (Translation)" }
+        ]
+      },
+      // 2024
+      {
+        id: "edexcel-1aa0-4h-jun24",
+        href: "edexcel-1aa0-4h-jun24.html",
+        year: "2024",
+        series: "Summer 2024",
+        tier: "higher",
+        code: "1AA0/4H",
+        title: "May 2024",
+        date: "Thursday 23 May 2024 · 1h 25m · 60 marks",
+        taskIds: ["q1a", "q1b", "q2a", "q2b", "q3"],
+        topics: [
+          { q: "Q1a", label: "Selling your mobile phone" },
+          { q: "Q1b", label: "Invitation to a party in Qatar" },
+          { q: "Q2a", label: "Participating in sport" },
+          { q: "Q2b", label: "Volunteering in a care home" },
+          { q: "Q3", label: "Making our town greener (Translation)" }
+        ]
+      },
+      {
+        id: "edexcel-1aa0-4f-jun24",
+        href: "edexcel-1aa0-4f-jun24.html",
+        year: "2024",
+        series: "Summer 2024",
+        tier: "foundation",
+        code: "1AA0/4F",
+        title: "May 2024",
+        date: "Thursday 23 May 2024 · 1h 20m · 60 marks",
+        taskIds: ["q1", "q2a", "q2b", "q3a", "q3b", "q4"],
+        topics: [
+          { q: "Q1", label: "Exhibition in Jordan (Photo)" },
+          { q: "Q2a", label: "Class visit to Cairo factory" },
+          { q: "Q2b", label: "Time off for football match" },
+          { q: "Q3a", label: "Selling your mobile phone" },
+          { q: "Q3b", label: "Party in Qatar" },
+          { q: "Q4", label: "Study and work (Translation)" }
+        ]
+      },
+      // 2023
+      {
+        id: "edexcel-1aa0-4h-jun23",
+        href: "edexcel-1aa0-4h-jun23.html",
+        year: "2023",
+        series: "Summer 2023",
+        tier: "higher",
+        code: "1AA0/4H",
+        title: "June 2023",
+        date: "Tuesday 6 June 2023 · 1h 25m · 60 marks",
+        taskIds: ["q1a", "q1b", "q2a", "q2b", "q3"],
+        topics: [
+          { q: "Q1a", label: "Eid invitation" },
+          { q: "Q1b", label: "Balanced diet" },
+          { q: "Q2a", label: "Tennis club (Riyadh)" },
+          { q: "Q2b", label: "A New Library" },
+          { q: "Q3", label: "A Holiday in Rabat (Translation)" }
+        ]
+      },
+      {
+        id: "edexcel-1aa0-4f-jun23",
+        href: "edexcel-1aa0-4f-jun23.html",
+        year: "2023",
+        series: "Summer 2023",
+        tier: "foundation",
+        code: "1AA0/4F",
+        title: "June 2023",
+        date: "Tuesday 6 June 2023 · 1h 20m · 60 marks",
+        taskIds: ["q1", "q2a", "q2b", "q3a", "q3b", "q4"],
+        topics: [
+          { q: "Q1", label: "Arabic lessons (Photo)" },
+          { q: "Q2a", label: "Beirut Music Festival" },
+          { q: "Q2b", label: "Painting Exhibition" },
+          { q: "Q3a", label: "Eid invitation" },
+          { q: "Q3b", label: "Balanced diet" },
+          { q: "Q4", label: "Trains (Translation)" }
+        ]
+      },
+      // 2022
+      {
+        id: "edexcel-1aa0-4h-jun22",
+        href: "edexcel-1aa0-4h-jun22.html",
+        year: "2022",
+        series: "Summer 2022",
+        tier: "higher",
+        code: "1AA0/4H",
+        title: "June 2022",
+        date: "Tuesday 7 June 2022 · 1h 25m · 60 marks",
+        taskIds: ["q1a", "q1b", "q2a", "q2b", "q3"],
+        topics: [
+          { q: "Q1a", label: "A book club" },
+          { q: "Q1b", label: "The pets" },
+          { q: "Q2a", label: "Coastal resort (Sharjah)" },
+          { q: "Q2b", label: "A school assembly" },
+          { q: "Q3", label: "My dream of the future (Translation)" }
+        ]
+      },
+      {
+        id: "edexcel-1aa0-4f-jun22",
+        href: "edexcel-1aa0-4f-jun22.html",
+        year: "2022",
+        series: "Summer 2022",
+        tier: "foundation",
+        code: "1AA0/4F",
+        title: "June 2022",
+        date: "Tuesday 7 June 2022 · 1h 20m · 60 marks",
+        taskIds: ["q1", "q2a", "q2b", "q3a", "q3b", "q4"],
+        topics: [
+          { q: "Q1", label: "My tourist guide (Photo)" },
+          { q: "Q2a", label: "Arabic song festival" },
+          { q: "Q2b", label: "Booking a room at a hotel" },
+          { q: "Q3a", label: "A book club" },
+          { q: "Q3b", label: "The pets" },
+          { q: "Q4", label: "A day at my school (Translation)" }
+        ]
+      }
+    ];
+
+    let activeTier = "all";
+    let activeYear = "all";
+
+    function getPaperProgress(paper) {
+      let ragMap = {};
+      let workMap = {};
+      try { ragMap = JSON.parse(localStorage.getItem("rag_" + paper.id) || "{}"); } catch (e) {}
+      try { workMap = JSON.parse(localStorage.getItem("work_" + paper.id) || "{}"); } catch (e) {}
+
+      const dots = paper.taskIds.map(tid => ragMap[tid] || "");
+      const rated = dots.filter(Boolean).length;
+      let drafts = 0;
+      for (const tid of paper.taskIds) {
+        const entry = workMap[tid];
+        if (entry && ((entry.draft && entry.draft.trim()) || (entry.notes && entry.notes.trim()))) {
+          drafts++;
+        }
+      }
+      return { dots, rated, total: paper.taskIds.length, drafts };
+    }
+
+    function updateGlobalStats() {
+      let totalRated = 0;
+      let totalDrafts = 0;
+      for (const p of PAPERS) {
+        const prog = getPaperProgress(p);
+        totalRated += prog.rated;
+        totalDrafts += prog.drafts;
+      }
+      document.getElementById("stat-rated").textContent = `${totalRated} / 55`;
+      document.getElementById("stat-drafts").textContent = String(totalDrafts);
+    }
+
+    function setTierFilter(tier, btn) {
+      activeTier = tier;
+      btn.parentElement.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderHub();
+    }
+
+    function setYearFilter(year, btn) {
+      activeYear = year;
+      btn.parentElement.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderHub();
+    }
+
+    function renderHub() {
+      const q = (document.getElementById("hub-search").value || "").trim().toLowerCase();
+      const filtered = PAPERS.filter(p => {
+        if (activeTier !== "all" && p.tier !== activeTier) return false;
+        if (activeYear !== "all" && p.year !== activeYear) return false;
+        if (q) {
+          const hay = [
+            p.title, p.series, p.code, p.year, p.tier,
+            ...p.topics.map(t => t.label + " " + t.q)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const root = document.getElementById("hub-papers");
+      if (!filtered.length) {
+        root.innerHTML = `<div class="empty-state">No past papers match your current filter. Try clearing the search box or switching back to <strong>All Years</strong>.</div>`;
+        return;
+      }
+
+      const years = [...new Set(filtered.map(p => p.year))];
+      root.innerHTML = years.map(yr => {
+        const items = filtered.filter(p => p.year === yr);
+        return `
+          <section class="year-section">
+            <div class="year-heading">
+              <h2>Summer ${yr} <span class="year-pill">${items.length} ${items.length === 1 ? "Paper" : "Papers"}</span></h2>
+            </div>
+            <div class="paper-grid">
+              ${items.map(p => {
+                const prog = getPaperProgress(p);
+                const dotsHTML = prog.dots.map(c => `<span class="rag-dot ${c}" title="${c ? c.toUpperCase() : 'Not rated'}"></span>`).join("");
+                const chipsHTML = p.topics.map(t => `<span class="topic-chip"><strong>${t.q}</strong>${t.label}</span>`).join("");
+                return `
+                  <article class="paper-card">
+                    <div class="paper-card-head">
+                      <div>
+                        <span class="tier-badge ${p.tier}">${p.tier === "higher" ? "Higher Tier" : "Foundation Tier"} · ${p.code}</span>
+                        <div class="paper-meta">${p.date}</div>
+                      </div>
+                    </div>
+                    <div class="topic-chips">${chipsHTML}</div>
+                    <div class="paper-card-foot">
+                      <div class="progress-mini">
+                        <span class="rag-dots" aria-label="RAG progress">${dotsHTML}</span>
+                        <span>${prog.rated}/${prog.total} rated${prog.drafts ? ` · ${prog.drafts} draft${prog.drafts > 1 ? "s" : ""}` : ""}</span>
+                      </div>
+                      <a class="open-btn" href="${p.href}">Open Companion →</a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function toggleHubTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("btn-theme").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      try { localStorage.setItem("theme_hub", next); } catch (e) {}
+    }
+
+    (function initHub() {
+      try {
+        const saved = localStorage.getItem("theme_hub");
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.getElementById("btn-theme").textContent = "Light Mode";
+        }
+      } catch (e) {}
+      renderHub();
+    })();
+  </script>
+</body>
+</html>

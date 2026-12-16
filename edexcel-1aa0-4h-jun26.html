@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearson Edexcel GCSE Arabic (1AA0/4H) — Summer 2026 Writing Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">Edexcel</span>
+        <span>GCSE Arabic · Paper 4 Writing (Higher)</span>
+        <span class="ver-pill">1AA0/4H · June 2026</span>
+      </div>
+
+      <div class="controls">
+        <a href="index.html" class="btn-ghost" style="text-decoration:none; display:inline-flex; align-items:center;" title="Back to all past papers">← All Papers</a>
+        <div class="segmented" role="group" aria-label="View mode">
+          <button class="mode-btn active" data-mode="selftest" onclick="setMode('selftest')">Self-Test</button>
+          <button class="mode-btn" data-mode="practice" onclick="setMode('practice')">Guided Practice</button>
+          <button class="mode-btn" data-mode="review" onclick="setMode('review')">Full Review</button>
+          <button class="mode-btn" data-mode="paper" onclick="setMode('paper')">Paper Only</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Arabic Tashkeel level" title="Toggle Arabic vowel marks (Tashkeel)">
+          <span class="control-label" style="padding:0 0.35rem 0 0.45rem;">Tashkeel:</span>
+          <button class="tashkeel-btn active" data-tashkeel="full" onclick="setTashkeel('full')">Full</button>
+          <button class="tashkeel-btn" data-tashkeel="partial" onclick="setTashkeel('partial')">Partial</button>
+          <button class="tashkeel-btn" data-tashkeel="off" onclick="setTashkeel('off')">Off</button>
+        </div>
+
+        <button id="btn-sidebar" class="btn-ghost active" onclick="toggleSidebar()" title="Show or hide the left sidebar">Sidebar: ON</button>
+        <button id="btn-overview" class="btn-ghost active" onclick="toggleOverview()" title="Show or hide the paper overview">Overview: ON</button>
+        <button id="btn-mp" class="btn-ghost active" onclick="toggleMpTags()">Band Tags: ON</button>
+        <button id="btn-trans" class="btn-ghost active" onclick="toggleTranslations()">English: ON</button>
+        <button id="btn-tips" class="btn-ghost active" onclick="toggleTips()">Tips: ON</button>
+        <button id="btn-key" class="btn-ghost btn-icon" onclick="toggleKey()" title="Edexcel Marking Key" aria-label="Edexcel Marking Key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </button>
+        <button id="btn-theme" class="btn-ghost btn-icon" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="btn-ghost btn-icon" onclick="window.print()" title="Print / Save as PDF" aria-label="Print / Save as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mintlify-Style Two-Column Docs Shell -->
+  <div class="docs-shell">
+
+    <!-- Sticky Left Sidebar -->
+    <aside class="docs-sidebar no-print" aria-label="Paper navigation and filters">
+      <div class="side-section">
+        <div class="side-title">
+          <span>My Confidence (RAG)</span>
+          <span style="font-family:var(--font-mono); font-weight:500;">Click to filter</span>
+        </div>
+        <div class="side-rag-box">
+          <div class="side-rag-grid">
+            <div class="side-rag-stat stat-red" data-rag-filter="red" onclick="filterByRag('red')" title="Filter Revise tasks">
+              <strong id="rag-count-red">0</strong>
+              <span>Revise</span>
+            </div>
+            <div class="side-rag-stat stat-amber" data-rag-filter="amber" onclick="filterByRag('amber')" title="Filter Review tasks">
+              <strong id="rag-count-amber">0</strong>
+              <span>Review</span>
+            </div>
+            <div class="side-rag-stat stat-green" data-rag-filter="green" onclick="filterByRag('green')" title="Filter Secure tasks">
+              <strong id="rag-count-green">0</strong>
+              <span>Secure</span>
+            </div>
+          </div>
+          <div class="side-rag-actions">
+            <button class="btn-ghost" onclick="openRevisionReport()">Revision Summary</button>
+            <button class="btn-ghost" onclick="clearRag()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title"><span>Filter by GCSE Theme</span></div>
+        <div id="sidebar-topic-filters" class="topic-filter-list"></div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title"><span>Jump to Question</span></div>
+        <nav id="sidebar-q-grid" class="side-q-grid" aria-label="Question jump links"></nav>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title"><span>Quick Visibility</span></div>
+        <div class="side-vis-actions">
+          <div class="side-vis-row">
+            <button class="btn-ghost" onclick="setAllLayers(true)">Show All</button>
+            <button class="btn-ghost" onclick="setAllLayers(false)">Hide All</button>
+          </div>
+          <button id="btn-toggle-all-plan" class="btn-ghost active" onclick="toggleAllLayers('plan')">Show All Planning Guides</button>
+          <button id="btn-toggle-all-work" class="btn-ghost active" onclick="toggleAllLayers('work')">Show All Workspaces</button>
+          <button id="btn-toggle-all-models" class="btn-ghost active" onclick="toggleAllLayers('model')">Show All Model Answers</button>
+          <button id="btn-toggle-all-ms" class="btn-ghost active" onclick="toggleAllLayers('ms')">Show All Mark Schemes</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Reading Column -->
+    <main>
+      <!-- Full Paper 60-Mark Breakdown -->
+      <section class="warm-panel" id="paper-overview">
+        <div class="hero-top">
+          <div>
+            <h1>Paper 4: Writing in Arabic (Higher Tier) — Exam Companion</h1>
+            <p class="warm-sub">Tuesday 2 June 2026 · Afternoon · Time allowed: 1 hour 25 minutes · Answer Q1(a/b), Q2(a/b), and Q3</p>
+          </div>
+          <div class="paper-badge-right">
+            <strong>60 Marks Total</strong>
+            3 Questions · 5 Tasks Included
+          </div>
+        </div>
+
+        <div id="ao-breakdown" class="ao-grid"></div>
+
+        <table class="aqa-table" style="background:var(--card-bg); margin-bottom:0;">
+          <thead>
+            <tr>
+              <th>Edexcel GCSE Theme</th>
+              <th>Paper Section</th>
+              <th>Paper Weight</th>
+              <th>Share</th>
+              <th>My Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="topic-breakdown"></tbody>
+        </table>
+      </section>
+
+      <!-- Edexcel Band & Marking Guidance Key Drawer -->
+      <section id="key-drawer" class="key-drawer">
+        <strong>Pearson Edexcel Marking &amp; Band Guidance Key</strong> (from official Summer 2026 1AA0/4H Mark Scheme)
+        <div class="key-grid">
+          <div class="key-item"><span class="badge badge-a">Best Fit</span><span>Examiners place your whole answer into the band that best fits, then adjust within the band.</span></div>
+          <div class="key-item"><span class="badge badge-r">4 Bullets</span><span>You <strong>must</strong> cover all 4 bullet points in Q1 &amp; Q2 to access the top band.</span></div>
+          <div class="key-item"><span class="badge badge-dpt">3 Tenses</span><span>Top Linguistic Accuracy bands require successful <strong>past, present &amp; future</strong> references.</span></div>
+          <div class="key-item"><span class="badge badge-ne">Word Count</span><span>Approximate only (80–90w / 130–150w) — no penalty for writing more or fewer; all work is marked.</span></div>
+          <div class="key-item"><span class="badge badge-i">Minor Errors</span><span>Infrequent errors that do <em>not</em> hinder clarity still allow top-band marks.</span></div>
+          <div class="key-item"><span class="badge badge-r">Hinder / Prevent</span><span>Wrong verb person, tense mismatch, or English interference pulls down LK&amp;A.</span></div>
+        </div>
+      </section>
+
+      <!-- Active Filter Banner -->
+      <div id="filter-banner" class="filter-banner no-print">
+        <span id="filter-banner-text"></span>
+        <button class="btn-ghost" onclick="clearAllFilters()">Show All Questions</button>
+      </div>
+
+      <!-- Full Paper Rendered Here -->
+      <div id="questions-root"></div>
+    </main>
+  </div>
+
+  <!-- Revision Summary Modal -->
+  <div id="revision-modal" class="modal-backdrop no-print" onclick="if(event.target===this) closeRevisionReport()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rev-modal-title">
+      <div class="modal-head">
+        <h2 id="rev-modal-title">My Revision Summary — Edexcel 1AA0/4H (Summer 2026)</h2>
+        <div style="display:flex; gap:0.45rem;">
+          <button class="btn-ghost" onclick="window.print()">Print Page</button>
+          <button class="btn-ghost" onclick="closeRevisionReport()">Close</button>
+        </div>
+      </div>
+      <div id="revision-report-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="data/edexcel-1aa0-4h-jun26.js"></script>
+  <script src="data/starter-sentences.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
