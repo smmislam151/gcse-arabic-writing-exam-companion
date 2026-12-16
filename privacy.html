@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Data Policy — GCSE Arabic Writing Past Paper Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .privacy-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .privacy-card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+    }
+    .privacy-card h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .privacy-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+    }
+    .privacy-card h2 {
+      margin: 1.5rem 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+    }
+    .privacy-card p, .privacy-card li {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+    .privacy-card ul {
+      margin: 0.4rem 0 0.8rem 1.25rem;
+      padding: 0;
+    }
+    .privacy-card code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--bg-warm);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      color: var(--ink-primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">Edexcel</span>
+        <span>GCSE Arabic (1AA0) · Paper 4 Writing Companion</span>
+        <span class="ver-pill">Privacy &amp; Data</span>
+      </div>
+      <div class="controls">
+        <a href="index.html" class="btn-ghost" style="text-decoration:none; display:inline-flex; align-items:center;">← Back to Hub</a>
+        <div id="auth-mount" class="auth-mount"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-wrap">
+    <article class="privacy-card">
+      <h1>Privacy &amp; Data Policy</h1>
+      <p class="privacy-meta">Pearson Edexcel GCSE Arabic (1AA0) Paper 4 Writing Companion · 100% Client-Side Static App</p>
+
+      <h2>1. Optional Google Sign-In &amp; Guest Mode</h2>
+      <p>
+        You do <strong>not</strong> need to sign in to use this site. As a guest, all of your preferences, confidence ratings, checklists, planning notes, and Arabic draft answers are saved locally in your browser's <code>localStorage</code> and never leave your device.
+      </p>
+      <p>
+        Signing in with Google is completely optional and exists solely so you can back up and sync your revision progress across your own devices (for example, between a school computer and a home laptop).
+      </p>
+
+      <h2>2. Zero Backend — No Third-Party Servers</h2>
+      <p>
+        This site is a static web application with <strong>no backend server, no external database, no analytics trackers, and no advertising</strong>. Your browser communicates directly with Google's official OAuth 2.0 and Google Drive APIs. The site owner never receives, views, or stores your Google account details or your written Arabic work.
+      </p>
+
+      <h2>3. Exact Google OAuth Scopes Requested</h2>
+      <p>When you choose to sign in with Google, the app requests only the minimum scopes required:</p>
+      <ul>
+        <li><code>openid</code>, <code>userinfo.profile</code>, <code>userinfo.email</code> — Used only to display your name, email, and profile picture in the top-right account menu during your session.</li>
+        <li><code>https://www.googleapis.com/auth/drive.appdata</code> — Grants access <strong>only</strong> to a hidden, app-private folder in your own Google Drive (<code>appDataFolder</code>). This app <strong>cannot</strong> see, read, edit, or delete any of your regular Google Drive files or folders.</li>
+      </ul>
+
+      <h2>4. What Is Saved in Your Private Google Drive</h2>
+      <p>
+        Your progress is stored inside a single JSON file named <code>gcse-arabic-writing-progress.json</code> inside your private Google Drive <code>appDataFolder</code>. It contains:
+      </p>
+      <ul>
+        <li><strong>Display Preferences:</strong> Light/Dark mode, Tashkeel level (Full / Partial / Off), View Mode, Sidebar &amp; Overview visibility, Band Tags, English Translations, Examiner Tips, and Hub Tier filter.</li>
+        <li><strong>Study Progress &amp; Content:</strong> Per-paper RAG confidence ratings (Revise / Review / Secure), workspace checklist ticks, quick planning notes, and Arabic draft responses.</li>
+      </ul>
+
+      <h2>5. Shared-Computer Safety &amp; How to Delete Your Data</h2>
+      <ul>
+        <li><strong>On a shared school PC:</strong> Open the account menu in the top-right corner and click <strong>Sign Out &amp; Clear Shared PC</strong>. This revokes your Google access token, clears your active session, and deletes all locally cached drafts and preferences from that browser.</li>
+        <li><strong>Keep a local copy:</strong> Clicking <strong>Sign Out (Keep Local Copy)</strong> disconnects Google Drive sync while leaving your local browser copy intact.</li>
+        <li><strong>Revoke &amp; delete cloud backup permanently:</strong> You can revoke access and delete the hidden app data file anytime from your Google Account at <em>Google Account → Data &amp; privacy → Third-party apps &amp; services</em> (or <em>Google Drive → Settings → Manage apps</em>).</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer no-print">
+    <span>GCSE Arabic (1AA0) Paper 4 Writing Companion</span>
+    <a href="index.html">← All Past Papers</a>
+  </footer>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/auth-sync.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        var s = window.ArabicAuthSync ? window.ArabicAuthSync.readGlobalSettings() : { theme: "light" };
+        document.documentElement.setAttribute("data-theme", s.theme === "dark" ? "dark" : "light");
+      }
+      applyTheme();
+      window.addEventListener("gcse-arabic-writing-sync", applyTheme);
+    })();
+  </script>
+</body>
+</html>

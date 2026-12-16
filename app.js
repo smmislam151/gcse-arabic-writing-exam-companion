@@ -8,11 +8,34 @@
   if (!DATA) return;
 
   const RAG_STORAGE = "rag_" + DATA.id;
-  const THEME_STORAGE = "theme_" + DATA.id;
-  const TASHKEEL_STORAGE = "tashkeel_" + DATA.id;
   const WORK_STORAGE = "work_" + DATA.id;
-  const SIDEBAR_STORAGE = "arabic_sidebar_hidden";
-  const OVERVIEW_STORAGE = "arabic_overview_hidden";
+
+  function getGlobalSettings() {
+    if (window.ArabicAuthSync) return window.ArabicAuthSync.readGlobalSettings();
+    return {
+      theme: "light",
+      tashkeel: "full",
+      viewMode: "selftest",
+      sidebarHidden: false,
+      overviewHidden: false,
+      hideMpTags: false,
+      hideTranslations: false,
+      hideTips: false,
+      hubTier: "all"
+    };
+  }
+
+  function saveGlobalSettings(partial) {
+    if (window.ArabicAuthSync) {
+      window.ArabicAuthSync.writeGlobalSettings(partial);
+    }
+  }
+
+  function notifySync() {
+    if (window.ArabicAuthSync) {
+      window.ArabicAuthSync.scheduleSync();
+    }
+  }
 
   let activeTopic = "ALL";
   let activeRagFilter = null;
@@ -592,7 +615,7 @@
   /* --------------------------------------------------------------------------
      6. Tashkeel Control (Full / Partial / Off)
      -------------------------------------------------------------------------- */
-  window.setTashkeel = function (mode) {
+  window.setTashkeel = function (mode, silent) {
     currentTashkeel = mode;
     document.querySelectorAll(".tashkeel-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.tashkeel === mode);
@@ -601,7 +624,7 @@
       const full = el.getAttribute("data-ar-full") || "";
       el.textContent = formatArabic(full, mode);
     });
-    try { localStorage.setItem(TASHKEEL_STORAGE, mode); } catch (e) {}
+    if (!silent) saveGlobalSettings({ tashkeel: mode });
   };
 
   /* --------------------------------------------------------------------------
@@ -612,6 +635,7 @@
   }
   function saveWork(map) {
     try { localStorage.setItem(WORK_STORAGE, JSON.stringify(map)); } catch (e) {}
+    notifySync();
   }
 
   function updateWordCounter(qId) {
@@ -765,7 +789,7 @@
     syncSidebarVisibilityButtons();
   };
 
-  window.setMode = function (mode) {
+  window.setMode = function (mode, silent) {
     document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
     document.querySelectorAll(".question-card").forEach(card => {
       const toggles = card.querySelector(".layer-toggles");
@@ -789,13 +813,17 @@
       });
     });
     syncSidebarVisibilityButtons();
+    if (!silent) saveGlobalSettings({ viewMode: mode });
   };
 
   window.toggleMpTags = function () {
     const hidden = document.body.classList.toggle("hide-mp-tags");
     const btn = document.getElementById("btn-mp");
-    btn.classList.toggle("active", !hidden);
-    btn.textContent = hidden ? "Band Tags: OFF" : "Band Tags: ON";
+    if (btn) {
+      btn.classList.toggle("active", !hidden);
+      btn.textContent = hidden ? "Band Tags: OFF" : "Band Tags: ON";
+    }
+    saveGlobalSettings({ hideMpTags: hidden });
   };
 
   window.toggleTranslations = function () {
@@ -805,6 +833,7 @@
       btn.classList.toggle("active", !hidden);
       btn.textContent = hidden ? "English: OFF" : "English: ON";
     }
+    saveGlobalSettings({ hideTranslations: hidden });
   };
 
   window.toggleTips = function () {
@@ -814,6 +843,7 @@
       btn.classList.toggle("active", !hidden);
       btn.textContent = hidden ? "Tips: OFF" : "Tips: ON";
     }
+    saveGlobalSettings({ hideTips: hidden });
   };
 
   window.toggleKey = function () {
@@ -828,7 +858,7 @@
       btn.classList.toggle("active", !hidden);
       btn.textContent = hidden ? "Sidebar: OFF" : "Sidebar: ON";
     }
-    try { localStorage.setItem(SIDEBAR_STORAGE, hidden ? "1" : "0"); } catch (e) {}
+    saveGlobalSettings({ sidebarHidden: hidden });
   };
 
   window.toggleOverview = function () {
@@ -838,7 +868,7 @@
       btn.classList.toggle("active", !hidden);
       btn.textContent = hidden ? "Overview: OFF" : "Overview: ON";
     }
-    try { localStorage.setItem(OVERVIEW_STORAGE, hidden ? "1" : "0"); } catch (e) {}
+    saveGlobalSettings({ overviewHidden: hidden });
   };
 
   function syncThemeButton(theme) {
@@ -854,7 +884,7 @@
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     syncThemeButton(next);
-    try { localStorage.setItem(THEME_STORAGE, next); } catch (e) {}
+    saveGlobalSettings({ theme: next });
   };
 
   /* --------------------------------------------------------------------------
@@ -865,6 +895,7 @@
   }
   function saveRag(map) {
     try { localStorage.setItem(RAG_STORAGE, JSON.stringify(map)); } catch (e) {}
+    notifySync();
   }
 
   function refreshRagUI() {
@@ -1027,37 +1058,67 @@
   };
 
   /* --------------------------------------------------------------------------
-     11. Restore Saved State & Initial Render
+     11. Restore Saved State, Global Settings & Cloud Sync Hydration
      -------------------------------------------------------------------------- */
-  try {
-    const savedTheme = localStorage.getItem(THEME_STORAGE);
-    if (savedTheme === "dark" || savedTheme === "light") {
-      document.documentElement.setAttribute("data-theme", savedTheme);
-      syncThemeButton(savedTheme);
-    }
-    const savedTashkeel = localStorage.getItem(TASHKEEL_STORAGE);
-    if (savedTashkeel === "full" || savedTashkeel === "partial" || savedTashkeel === "off") {
-      setTashkeel(savedTashkeel);
-    }
-    if (localStorage.getItem(SIDEBAR_STORAGE) === "1") {
-      document.body.classList.add("sidebar-hidden");
-      const sbBtn = document.getElementById("btn-sidebar");
-      if (sbBtn) {
-        sbBtn.classList.remove("active");
-        sbBtn.textContent = "Sidebar: OFF";
-      }
-    }
-    if (localStorage.getItem(OVERVIEW_STORAGE) === "1") {
-      document.body.classList.add("overview-hidden");
-      const ovBtn = document.getElementById("btn-overview");
-      if (ovBtn) {
-        ovBtn.classList.remove("active");
-        ovBtn.textContent = "Overview: OFF";
-      }
-    }
-  } catch (e) {}
+  function applyGlobalSettingsToUI(settings) {
+    const s = settings || getGlobalSettings();
 
+    const theme = s.theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    syncThemeButton(theme);
+
+    setTashkeel(s.tashkeel || "full", true);
+    setMode(s.viewMode || "selftest", true);
+
+    const sbHidden = Boolean(s.sidebarHidden);
+    document.body.classList.toggle("sidebar-hidden", sbHidden);
+    const sbBtn = document.getElementById("btn-sidebar");
+    if (sbBtn) {
+      sbBtn.classList.toggle("active", !sbHidden);
+      sbBtn.textContent = sbHidden ? "Sidebar: OFF" : "Sidebar: ON";
+    }
+
+    const ovHidden = Boolean(s.overviewHidden);
+    document.body.classList.toggle("overview-hidden", ovHidden);
+    const ovBtn = document.getElementById("btn-overview");
+    if (ovBtn) {
+      ovBtn.classList.toggle("active", !ovHidden);
+      ovBtn.textContent = ovHidden ? "Overview: OFF" : "Overview: ON";
+    }
+
+    const mpHidden = Boolean(s.hideMpTags);
+    document.body.classList.toggle("hide-mp-tags", mpHidden);
+    const mpBtn = document.getElementById("btn-mp");
+    if (mpBtn) {
+      mpBtn.classList.toggle("active", !mpHidden);
+      mpBtn.textContent = mpHidden ? "Band Tags: OFF" : "Band Tags: ON";
+    }
+
+    const trHidden = Boolean(s.hideTranslations);
+    document.body.classList.toggle("hide-translations", trHidden);
+    const trBtn = document.getElementById("btn-trans");
+    if (trBtn) {
+      trBtn.classList.toggle("active", !trHidden);
+      trBtn.textContent = trHidden ? "English: OFF" : "English: ON";
+    }
+
+    const tipsHidden = Boolean(s.hideTips);
+    document.body.classList.toggle("hide-tips", tipsHidden);
+    const tipsBtn = document.getElementById("btn-tips");
+    if (tipsBtn) {
+      tipsBtn.classList.toggle("active", !tipsHidden);
+      tipsBtn.textContent = tipsHidden ? "Tips: OFF" : "Tips: ON";
+    }
+  }
+
+  applyGlobalSettingsToUI(getGlobalSettings());
   restoreAllWork();
   refreshRagUI();
-  setMode("selftest");
+
+  window.addEventListener("gcse-arabic-writing-sync", function (e) {
+    const detail = e && e.detail ? e.detail : null;
+    applyGlobalSettingsToUI(detail && detail.settings ? detail.settings : getGlobalSettings());
+    restoreAllWork();
+    refreshRagUI();
+  });
 })();

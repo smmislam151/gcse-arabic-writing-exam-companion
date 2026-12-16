@@ -335,7 +335,11 @@
       </div>
 
       <div class="controls">
-        <button id="btn-theme" class="btn-ghost" onclick="toggleHubTheme()">Dark Mode</button>
+        <button id="btn-theme" class="btn-ghost btn-icon" onclick="toggleHubTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <div id="auth-mount" class="auth-mount"></div>
       </div>
     </div>
   </header>
@@ -385,6 +389,15 @@
     <div id="hub-papers"></div>
   </main>
 
+  <footer class="site-footer no-print">
+    <span>Pearson Edexcel GCSE Arabic (1AA0) Paper 4 Writing Companion</span>
+    <a href="privacy.html">Privacy &amp; Data Policy</a>
+  </footer>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/auth-sync.js"></script>
   <script>
     const PAPERS = [
       // 2026
@@ -614,8 +627,10 @@
 
     function setTierFilter(tier, btn) {
       activeTier = tier;
-      btn.parentElement.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b.dataset.tier === tier));
+      if (window.ArabicAuthSync) {
+        window.ArabicAuthSync.writeGlobalSettings({ hubTier: tier });
+      }
       renderHub();
     }
 
@@ -685,23 +700,43 @@
       }).join("");
     }
 
+    function syncHubThemeButton(theme) {
+      const btn = document.getElementById("btn-theme");
+      if (!btn) return;
+      const label = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+    }
+
     function toggleHubTheme() {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      document.getElementById("btn-theme").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
-      try { localStorage.setItem("theme_hub", next); } catch (e) {}
+      syncHubThemeButton(next);
+      if (window.ArabicAuthSync) {
+        window.ArabicAuthSync.writeGlobalSettings({ theme: next });
+      }
+    }
+
+    function applyHubSettings(settings) {
+      const s = settings || (window.ArabicAuthSync ? window.ArabicAuthSync.readGlobalSettings() : { theme: "light", hubTier: "all" });
+      const theme = s.theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      syncHubThemeButton(theme);
+
+      const tier = (s.hubTier === "higher" || s.hubTier === "foundation") ? s.hubTier : "all";
+      activeTier = tier;
+      document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b.dataset.tier === tier));
     }
 
     (function initHub() {
-      try {
-        const saved = localStorage.getItem("theme_hub");
-        if (saved === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-          document.getElementById("btn-theme").textContent = "Light Mode";
-        }
-      } catch (e) {}
+      applyHubSettings();
       renderHub();
+      window.addEventListener("gcse-arabic-writing-sync", function (e) {
+        const detail = e && e.detail ? e.detail : null;
+        applyHubSettings(detail && detail.settings ? detail.settings : null);
+        renderHub();
+      });
     })();
   </script>
 </body>

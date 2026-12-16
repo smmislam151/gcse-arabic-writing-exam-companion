@@ -51,6 +51,7 @@
         <button class="btn-ghost btn-icon" onclick="window.print()" title="Print / Save as PDF" aria-label="Print / Save as PDF">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
         </button>
+        <div id="auth-mount" class="auth-mount"></div>
       </div>
     </div>
   </header>
@@ -167,6 +168,11 @@
     </main>
   </div>
 
+  <footer class="site-footer no-print">
+    <span>Pearson Edexcel GCSE Arabic (1AA0) Paper 4 Writing Companion</span>
+    <a href="privacy.html">Privacy &amp; Data Policy</a>
+  </footer>
+
   <!-- Revision Summary Modal -->
   <div id="revision-modal" class="modal-backdrop no-print" onclick="if(event.target===this) closeRevisionReport()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rev-modal-title">
@@ -185,6 +191,8 @@
 
   <script src="data/edexcel-1aa0-4f-jun23.js"></script>
   <script src="data/starter-sentences.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/auth-sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
