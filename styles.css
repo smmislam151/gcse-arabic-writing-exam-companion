@@ -1625,6 +1625,18 @@ body.overview-hidden #paper-overview { display: none; }
 }
 .site-footer a:hover { text-decoration: underline; }
 
+.teacher-note-banner {
+  background: var(--tip-bg);
+  border: 1px solid var(--tip-border);
+  color: var(--tip-ink);
+  border-radius: 10px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.teacher-note-banner strong { display: block; margin-bottom: 0.2rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
 /* Print Styles */
 @media print {
   .topbar, .docs-sidebar, .layer-toggles, .rag-control, .filter-banner, .no-print, .modal-backdrop, .toast, .work-actions, .site-footer { display: none !important; }

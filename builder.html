@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Student Pack Builder — GCSE Arabic Writing Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .builder-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .builder-shell { grid-template-columns: 1fr; }
+    }
+    .b-card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+    }
+    .b-sticky {
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .b-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .b-head h1, .b-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .b-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+    .b-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .b-search {
+      flex: 1 1 200px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-med);
+      color: var(--ink-primary);
+      border-radius: 8px;
+      padding: 0.42rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    .b-select {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-med);
+      color: var(--ink-primary);
+      border-radius: 7px;
+      padding: 0.36rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .b-paper-group {
+      margin-bottom: 1.1rem;
+    }
+    .b-paper-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .b-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .b-q-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.62rem 0.78rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .b-q-row:hover { border-color: var(--accent-border); background: var(--card-bg); }
+    .b-q-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .b-q-row input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .b-q-info { flex: 1; min-width: 0; }
+    .b-q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+    .b-q-title { font-size: 0.87rem; font-weight: 600; color: var(--ink-primary); }
+    .b-q-marks { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent); }
+    .b-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.28rem;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .b-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.08rem 0.45rem;
+    }
+    .b-section {
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .b-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .b-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+    .b-input, .b-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-med);
+      color: var(--ink-primary);
+      border-radius: 8px;
+      padding: 0.46rem 0.68rem;
+      font-family: inherit;
+      font-size: 0.83rem;
+      margin-bottom: 0.45rem;
+    }
+    .b-textarea { min-height: 58px; resize: vertical; }
+    .b-presets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+    .b-preset-btn {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-med);
+      color: var(--ink-primary);
+      border-radius: 8px;
+      padding: 0.42rem 0.45rem;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .b-preset-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .b-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 0.65rem;
+    }
+    .b-check {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .b-check input { accent-color: var(--accent); }
+    .b-subchecks {
+      margin: 0.35rem 0 0 1.25rem;
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem 0.72rem;
+    }
+    .b-opt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .b-opt-group {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.48rem 0.65rem;
+    }
+    .b-opt-parent {
+      font-weight: 600;
+    }
+    .b-selected-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 195px;
+      overflow-y: auto;
+    }
+    .b-sel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      background: var(--bg-warm);
+      border-radius: 7px;
+      padding: 0.36rem 0.55rem;
+      font-size: 0.77rem;
+    }
+    .b-sel-actions {
+      display: inline-flex;
+      gap: 0.22rem;
+      flex-shrink: 0;
+    }
+    .b-mini-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-med);
+      color: var(--ink-primary);
+      border-radius: 5px;
+      padding: 0.12rem 0.38rem;
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+    .b-mini-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .b-export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .b-btn-primary {
+      flex: 1 1 180px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.62rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .b-btn-primary:hover { background: var(--accent-dark); }
+    .b-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .b-btn-secondary {
+      background: var(--bg-warm);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-med);
+      border-radius: 8px;
+      padding: 0.62rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .b-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .b-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .b-stat-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">Edexcel</span>
+        <span>GCSE Arabic (1AA0) · Student Pack Builder</span>
+        <span class="ver-pill" id="bundle-pill">Loading papers…</span>
+      </div>
+      <div class="controls">
+        <a href="index.html" class="btn-ghost" style="text-decoration:none; display:inline-flex; align-items:center;">← All Papers</a>
+        <label class="btn-ghost" style="display:inline-flex; align-items:center; gap:0.3rem;" title="Load an additional paper data .js file dynamically">
+          + Load Extra Paper (.js)
+          <input type="file" id="extra-paper-input" accept=".js" style="display:none;" />
+        </label>
+        <button id="btn-theme" class="btn-ghost btn-icon" onclick="toggleBuilderTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <div id="auth-mount" class="auth-mount"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="builder-shell">
+    <!-- Left Column: Dynamic Question Bank -->
+    <section class="b-card">
+      <div class="b-head">
+        <div>
+          <h1>1. Pick Questions from Past Papers</h1>
+          <p class="b-sub">Automatically discovers every paper in the project folder. Select any combination to bundle into one offline-ready student HTML file.</p>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn-ghost" onclick="selectVisible()">Select Visible</button>
+          <button type="button" class="btn-ghost" onclick="clearSelection()">Clear All</button>
+        </div>
+      </div>
+
+      <div class="b-filters">
+        <select id="filter-tier" class="b-select" onchange="renderBank()" aria-label="Filter by Tier">
+          <option value="all">All Tiers</option>
+          <option value="higher">Higher (4H)</option>
+          <option value="foundation">Foundation (4F)</option>
+        </select>
+        <select id="filter-year" class="b-select" onchange="renderBank()" aria-label="Filter by Year">
+          <option value="all">All Years</option>
+        </select>
+        <select id="filter-type" class="b-select" onchange="renderBank()" aria-label="Filter by Task Type">
+          <option value="all">All Task Types</option>
+          <option value="photo">Photo Description (20–30w)</option>
+          <option value="short">Short Writing (40–50w)</option>
+          <option value="medium">Medium Writing (80–90w)</option>
+          <option value="extended">Extended Writing (130–150w)</option>
+          <option value="translation">Translation (EN → AR)</option>
+        </select>
+        <input type="search" id="filter-search" class="b-search" placeholder="Search topic, title, or theme…" oninput="renderBank()" />
+      </div>
+
+      <div id="question-bank"></div>
+    </section>
+
+    <!-- Right Column: Pack Customiser & Export -->
+    <aside class="b-card b-sticky">
+      <div class="b-head">
+        <h2>2. Customise &amp; Export Pack</h2>
+        <span class="b-stat-pill" id="selected-summary">0 tasks · 0 marks</span>
+      </div>
+
+      <div class="b-section">
+        <span class="b-label">Selected Questions (Ordered)</span>
+        <div id="selected-list" class="b-selected-list">
+          <p class="b-sub">Tick questions on the left to build your student pack.</p>
+        </div>
+      </div>
+
+      <div class="b-section">
+        <span class="b-label">Pack Details</span>
+        <input type="text" id="pack-title" class="b-input" value="GCSE Arabic Writing — Custom Practice Pack" placeholder="Pack title" />
+        <input type="text" id="pack-subtitle" class="b-input" value="Pearson Edexcel 1AA0 · Custom Teacher Selection" placeholder="Class / Date / Subtitle" />
+        <textarea id="pack-note" class="b-textarea" placeholder="Optional teacher instructions banner shown at the top of the student page…"></textarea>
+      </div>
+
+      <div class="b-section">
+        <span class="b-label">Companion Feature Presets</span>
+        <div class="b-presets">
+          <button type="button" class="b-preset-btn" onclick="applyPreset('full')">Full Revision</button>
+          <button type="button" class="b-preset-btn" onclick="applyPreset('homework')">Scaffolded HW</button>
+          <button type="button" class="b-preset-btn" onclick="applyPreset('exam')">Exam Mode</button>
+        </div>
+
+        <span class="b-label">Included Layers (unchecked = stripped from file)</span>
+        <div class="b-opt-stack">
+          <div class="b-opt-group">
+            <label class="b-check b-opt-parent"><input type="checkbox" id="opt-plan" checked onchange="syncSubOptions()" /> Plan &amp; Vocab</label>
+            <div id="sub-plan" class="b-subchecks">
+              <label class="b-check"><input type="checkbox" id="opt-tab-translation" checked /> 1. Q Translation</label>
+              <label class="b-check"><input type="checkbox" id="opt-tab-task" checked /> 2. Bullets</label>
+              <label class="b-check"><input type="checkbox" id="opt-tab-vocab" checked /> 3. Vocab</label>
+              <label class="b-check"><input type="checkbox" id="opt-tab-grammar" checked /> 4. Grammar</label>
+              <label class="b-check"><input type="checkbox" id="opt-tab-upgrade" checked /> 5. Upgrades</label>
+            </div>
+          </div>
+
+          <div class="b-opt-group">
+            <label class="b-check b-opt-parent"><input type="checkbox" id="opt-work" checked onchange="syncSubOptions()" /> Interactive Workspace</label>
+            <div id="sub-work" class="b-subchecks">
+              <label class="b-check"><input type="checkbox" id="opt-starters" checked onchange="syncSubOptions()" /> Starter Sentences (Ar / En)</label>
+              <label class="b-check"><input type="checkbox" id="opt-dl-answers" checked /> Student Answer Export (.txt)</label>
+            </div>
+          </div>
+
+          <div class="b-opt-group">
+            <label class="b-check b-opt-parent"><input type="checkbox" id="opt-model" checked onchange="syncSubOptions()" /> Model Answer</label>
+            <div id="sub-model" class="b-subchecks">
+              <label class="b-check"><input type="checkbox" id="opt-model-en" checked /> English Translation</label>
+              <label class="b-check"><input type="checkbox" id="opt-model-lbl" checked /> Line-by-Line Ar/En</label>
+              <label class="b-check"><input type="checkbox" id="opt-band-tags" checked /> Band Tags</label>
+            </div>
+          </div>
+
+          <div class="b-opt-group">
+            <div class="b-checks">
+              <label class="b-check b-opt-parent"><input type="checkbox" id="opt-ms" checked /> Official Mark Scheme</label>
+              <label class="b-check b-opt-parent"><input type="checkbox" id="opt-tips" checked /> Examiner Tips</label>
+              <label class="b-check b-opt-parent"><input type="checkbox" id="opt-rag" checked /> RAG Confidence</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="b-row-2">
+          <div>
+            <span class="b-label">Default Tashkeel</span>
+            <select id="opt-tashkeel" class="b-select" style="width:100%;">
+              <option value="full">Full Tashkeel</option>
+              <option value="partial">Partial Tashkeel</option>
+              <option value="off">Off (No Vowels)</option>
+            </select>
+          </div>
+          <div>
+            <span class="b-label">Starting View Mode</span>
+            <select id="opt-mode" class="b-select" style="width:100%;">
+              <option value="practice">Guided Practice</option>
+              <option value="selftest">Self-Test (Collapsed)</option>
+              <option value="review">Full Review (All Open)</option>
+              <option value="paper">Paper Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="b-checks" style="margin-top:0.65rem;">
+          <label class="b-check"><input type="checkbox" id="opt-lock-tashkeel" /> Lock Tashkeel</label>
+          <label class="b-check"><input type="checkbox" id="opt-sidebar" checked /> Show Sidebar</label>
+          <label class="b-check"><input type="checkbox" id="opt-overview" checked /> Show Overview</label>
+          <label class="b-check" id="wrap-starters-open"><input type="checkbox" id="opt-starters-open" checked /> Show Starter Sentences</label>
+        </div>
+      </div>
+
+      <div class="b-export-bar">
+        <button type="button" id="btn-download" class="b-btn-primary" onclick="exportSingleFile(false)" disabled>Download All-in-One HTML</button>
+        <button type="button" id="btn-preview" class="b-btn-secondary" onclick="exportSingleFile(true)" disabled>Preview</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer no-print">
+    <span>Pearson Edexcel GCSE Arabic (1AA0) Paper 4 Writing Companion</span>
+    <a href="privacy.html">Privacy &amp; Data Policy</a>
+  </footer>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="assets/auth-sync.js"></script>
+  <script src="data/builder-bundle.js"></script>
+  <script>
+    const BUNDLE = window.BUILDER_BUNDLE || { papers: [], starters: {}, stylesCss: "", appJs: "", assetsBase64: {} };
+    const selectedKeys = []; // ordered array of "<paperId>:<qId>"
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getYear(paper) {
+      const m = (paper.series || paper.id || "").match(/20\d{2}/);
+      return m ? m[0] : "Other";
+    }
+
+    function getTier(paper) {
+      return /4H/i.test(paper.code || paper.id) ? "higher" : "foundation";
+    }
+
+    function classifyTask(q) {
+      if (q.isTranslation) return "translation";
+      if (q.photo || (q.wordMax && q.wordMax <= 35)) return "photo";
+      if (q.wordMax && q.wordMax <= 55) return "short";
+      if (q.wordMax && q.wordMax <= 100) return "medium";
+      return "extended";
+    }
+
+    function findByKey(key) {
+      const idx = key.indexOf(":");
+      const pid = key.slice(0, idx);
+      const qid = key.slice(idx + 1);
+      const paper = BUNDLE.papers.find(p => p.id === pid);
+      if (!paper) return null;
+      const q = paper.questions.find(item => item.id === qid);
+      return q ? { paper, q, key } : null;
+    }
+
+    function populateYearFilter() {
+      const sel = document.getElementById("filter-year");
+      const current = sel.value;
+      const years = [...new Set(BUNDLE.papers.map(getYear))].sort((a, b) => b.localeCompare(a));
+      sel.innerHTML = '<option value="all">All Years</option>' + years.map(y => `<option value="${y}">Summer ${y}</option>`).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+
+      const totalQ = BUNDLE.papers.reduce((sum, p) => sum + p.questions.length, 0);
+      document.getElementById("bundle-pill").textContent = `${BUNDLE.papers.length} Papers · ${totalQ} Tasks Discovered`;
+    }
+
+    function getVisibleKeys() {
+      const tier = document.getElementById("filter-tier").value;
+      const year = document.getElementById("filter-year").value;
+      const taskType = document.getElementById("filter-type").value;
+      const search = (document.getElementById("filter-search").value || "").trim().toLowerCase();
+      const visible = [];
+
+      BUNDLE.papers.forEach(p => {
+        if (tier !== "all" && getTier(p) !== tier) return;
+        if (year !== "all" && getYear(p) !== year) return;
+        p.questions.forEach(q => {
+          if (taskType !== "all" && classifyTask(q) !== taskType) return;
+          if (search) {
+            const hay = `${p.series} ${p.code} ${q.label} ${q.englishTitle} ${q.topicCode} ${q.topicName} ${q.type}`.toLowerCase();
+            if (!hay.includes(search)) return;
+          }
+          visible.push(`${p.id}:${q.id}`);
+        });
+      });
+      return visible;
+    }
+
+    function renderBank() {
+      const visibleSet = new Set(getVisibleKeys());
+      const root = document.getElementById("question-bank");
+      let html = "";
+
+      BUNDLE.papers.forEach(p => {
+        const qs = p.questions.filter(q => visibleSet.has(`${p.id}:${q.id}`));
+        if (!qs.length) return;
+        const tierLabel = getTier(p) === "higher" ? "Higher 4H" : "Foundation 4F";
+        html += `
+          <div class="b-paper-group">
+            <div class="b-paper-title">
+              <span>${escapeHtml(p.series)} · ${tierLabel} (${escapeHtml(p.code)})</span>
+              <span>${qs.length} task${qs.length === 1 ? "" : "s"}</span>
+            </div>
+            <div class="b-q-list">
+              ${qs.map(q => {
+                const key = `${p.id}:${q.id}`;
+                const isSel = selectedKeys.includes(key);
+                return `
+                  <label class="b-q-row${isSel ? " selected" : ""}">
+                    <input type="checkbox" ${isSel ? "checked" : ""} onchange="toggleSelect('${key}')" />
+                    <div class="b-q-info">
+                      <div class="b-q-top">
+                        <span class="b-q-title">${escapeHtml(q.label)} — ${escapeHtml(q.englishTitle)}</span>
+                        <span class="b-q-marks">${q.marks}m</span>
+                      </div>
+                      <div class="b-q-meta">
+                        <span class="b-pill">${escapeHtml(q.type)}</span>
+                        <span class="b-pill">${escapeHtml(q.topicCode)} ${escapeHtml(q.topicName)}</span>
+                        ${q.register ? `<span class="b-pill">${escapeHtml(q.register)}</span>` : ""}
+                      </div>
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      root.innerHTML = html || '<p class="b-sub">No questions match the current filters.</p>';
+    }
+
+    function renderSelected() {
+      const list = document.getElementById("selected-list");
+      const items = selectedKeys.map(findByKey).filter(Boolean);
+      const totalMarks = items.reduce((s, x) => s + (Number(x.q.marks) || 0), 0);
+      document.getElementById("selected-summary").textContent = `${items.length} task${items.length === 1 ? "" : "s"} · ${totalMarks} marks`;
+      document.getElementById("btn-download").disabled = items.length === 0;
+      document.getElementById("btn-preview").disabled = items.length === 0;
+
+      if (!items.length) {
+        list.innerHTML = '<p class="b-sub">Tick questions on the left to build your student pack.</p>';
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="b-sel-item">
+          <span><strong>${idx + 1}.</strong> ${escapeHtml(getYear(item.paper))} ${getTier(item.paper) === "higher" ? "4H" : "4F"} ${escapeHtml(item.q.shortLabel)} — ${escapeHtml(item.q.englishTitle)} (${item.q.marks}m)</span>
+          <span class="b-sel-actions">
+            <button type="button" class="b-mini-btn" onclick="moveSelected(${idx}, -1)" title="Move up">↑</button>
+            <button type="button" class="b-mini-btn" onclick="moveSelected(${idx}, 1)" title="Move down">↓</button>
+            <button type="button" class="b-mini-btn" onclick="toggleSelect('${item.key}')" title="Remove">×</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function toggleSelect(key) {
+      const i = selectedKeys.indexOf(key);
+      if (i >= 0) selectedKeys.splice(i, 1);
+      else selectedKeys.push(key);
+      renderBank();
+      renderSelected();
+    }
+
+    function moveSelected(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= selectedKeys.length) return;
+      const tmp = selectedKeys[idx];
+      selectedKeys[idx] = selectedKeys[next];
+      selectedKeys[next] = tmp;
+      renderSelected();
+    }
+
+    function selectVisible() {
+      getVisibleKeys().forEach(k => {
+        if (!selectedKeys.includes(k)) selectedKeys.push(k);
+      });
+      renderBank();
+      renderSelected();
+    }
+
+    function clearSelection() {
+      selectedKeys.length = 0;
+      renderBank();
+      renderSelected();
+    }
+
+    function syncSubOptions() {
+      document.getElementById("sub-plan").style.display = document.getElementById("opt-plan").checked ? "flex" : "none";
+      document.getElementById("sub-work").style.display = document.getElementById("opt-work").checked ? "flex" : "none";
+      document.getElementById("sub-model").style.display = document.getElementById("opt-model").checked ? "flex" : "none";
+      const hasStarters = document.getElementById("opt-starters").checked;
+      document.getElementById("opt-starters-open").disabled = !hasStarters;
+      document.getElementById("wrap-starters-open").style.opacity = hasStarters ? "1" : "0.45";
+    }
+
+    function applyPreset(name) {
+      const set = (id, val) => { document.getElementById(id).checked = val; };
+      if (name === "full") {
+        ["opt-plan","opt-work","opt-model","opt-ms","opt-tips","opt-rag",
+         "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
+         "opt-starters","opt-starters-open","opt-dl-answers","opt-model-en","opt-model-lbl","opt-band-tags","opt-sidebar","opt-overview"
+        ].forEach(id => set(id, true));
+        set("opt-lock-tashkeel", false);
+        document.getElementById("opt-tashkeel").value = "full";
+        document.getElementById("opt-mode").value = "selftest";
+      } else if (name === "homework") {
+        ["opt-plan","opt-work","opt-tips","opt-rag",
+         "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
+         "opt-starters","opt-starters-open","opt-dl-answers","opt-sidebar","opt-overview"
+        ].forEach(id => set(id, true));
+        ["opt-model","opt-ms","opt-model-en","opt-model-lbl","opt-band-tags","opt-lock-tashkeel"].forEach(id => set(id, false));
+        document.getElementById("opt-tashkeel").value = "full";
+        document.getElementById("opt-mode").value = "practice";
+      } else if (name === "exam") {
+        ["opt-work","opt-dl-answers","opt-lock-tashkeel"].forEach(id => set(id, true));
+        ["opt-plan","opt-model","opt-ms","opt-tips","opt-rag","opt-starters","opt-starters-open","opt-sidebar","opt-overview",
+         "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
+         "opt-model-en","opt-model-lbl","opt-band-tags"
+        ].forEach(id => set(id, false));
+        document.getElementById("opt-tashkeel").value = "off";
+        document.getElementById("opt-mode").value = "practice";
+      }
+      syncSubOptions();
+    }
+
+    function readPackConfig() {
+      return {
+        includePlan: document.getElementById("opt-plan").checked,
+        planTabs: {
+          translation: document.getElementById("opt-tab-translation").checked,
+          task: document.getElementById("opt-tab-task").checked,
+          vocab: document.getElementById("opt-tab-vocab").checked,
+          grammar: document.getElementById("opt-tab-grammar").checked,
+          upgrade: document.getElementById("opt-tab-upgrade").checked
+        },
+        includeWork: document.getElementById("opt-work").checked,
+        includeStarters: document.getElementById("opt-starters").checked,
+        showStartersOpen: document.getElementById("opt-starters-open").checked,
+        allowAnswerDownload: document.getElementById("opt-dl-answers").checked,
+        includeModel: document.getElementById("opt-model").checked,
+        includeModelEn: document.getElementById("opt-model-en").checked,
+        includeModelLbl: document.getElementById("opt-model-lbl").checked,
+        includeBandTags: document.getElementById("opt-band-tags").checked,
+        includeMs: document.getElementById("opt-ms").checked,
+        includeTips: document.getElementById("opt-tips").checked,
+        includeRag: document.getElementById("opt-rag").checked,
+        defaultTashkeel: document.getElementById("opt-tashkeel").value,
+        lockTashkeel: document.getElementById("opt-lock-tashkeel").checked,
+        defaultViewMode: document.getElementById("opt-mode").value,
+        showSidebar: document.getElementById("opt-sidebar").checked,
+        showOverview: document.getElementById("opt-overview").checked,
+        teacherNote: (document.getElementById("pack-note").value || "").trim()
+      };
+    }
+
+    function buildSingleFileHtml() {
+      const items = selectedKeys.map(findByKey).filter(Boolean);
+      const cfg = readPackConfig();
+      const title = (document.getElementById("pack-title").value || "GCSE Arabic Writing — Custom Pack").trim();
+      const subtitle = (document.getElementById("pack-subtitle").value || "Pearson Edexcel 1AA0 · Custom Selection").trim();
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "arabic-pack";
+      const packId = "pack-" + slug + "-" + Date.now().toString(36).slice(-4);
+
+      const totalMarks = items.reduce((s, x) => s + (Number(x.q.marks) || 0), 0);
+      const prunedStarters = {};
+      const topicMap = new Map();
+      const aoMap = new Map();
+
+      const packedQuestions = items.map((item, idx) => {
+        const q = JSON.parse(JSON.stringify(item.q));
+        const originKey = `${item.paper.id}:${item.q.id}`;
+        q._originKey = originKey;
+        q.id = `p${idx + 1}_${item.q.id}`;
+        q.shortLabel = `Q${idx + 1}`;
+        q.label = `Q${idx + 1} (${getYear(item.paper)} ${getTier(item.paper) === "higher" ? "4H" : "4F"} ${item.q.shortLabel})`;
+        q.group = `g${idx + 1}`;
+        q.groupTitle = `${item.paper.series} · ${item.paper.code} — ${item.q.label}`;
+        q.groupSub = `${item.q.type} · ${item.q.marks} marks`;
+
+        // Inline base64 photo if present
+        if (q.photo && q.photo.src && BUNDLE.assetsBase64[q.photo.src]) {
+          q.photo.src = BUNDLE.assetsBase64[q.photo.src];
+        }
+
+        // Security strip: omit disabled layers from the exported JSON completely
+        if (!cfg.includePlan) delete q.plan;
+        if (!cfg.includeModel) delete q.model;
+        if (!cfg.includeMs) delete q.markScheme;
+        if (cfg.includeWork && cfg.includeStarters && BUNDLE.starters[originKey]) {
+          prunedStarters[`${packId}:${q.id}`] = BUNDLE.starters[originKey];
+        }
+
+        const tKey = `${q.topicCode}|${q.topicName}`;
+        if (!topicMap.has(tKey)) topicMap.set(tKey, { code: q.topicCode, name: q.topicName, qs: [], marks: 0 });
+        const tEntry = topicMap.get(tKey);
+        tEntry.qs.push(q.shortLabel);
+        tEntry.marks += Number(q.marks) || 0;
+
+        const aKey = q.type || "Writing";
+        if (!aoMap.has(aKey)) aoMap.set(aKey, { label: aKey, marks: 0, count: 0 });
+        const aEntry = aoMap.get(aKey);
+        aEntry.marks += Number(q.marks) || 0;
+        aEntry.count += 1;
+
+        return q;
+      });
+
+      const packData = {
+        id: packId,
+        board: "Pearson Edexcel",
+        code: "1AA0 Custom Pack",
+        series: title,
+        title: title,
+        totalMarks: totalMarks,
+        aoBreakdown: [...aoMap.values()].map(a => ({
+          label: a.label,
+          marks: a.marks,
+          pct: totalMarks ? Math.round((a.marks / totalMarks) * 100) : 0,
+          sub: `${a.count} selected task${a.count === 1 ? "" : "s"}`
+        })),
+        topicBreakdown: [...topicMap.values()].map(t => ({
+          code: t.code,
+          name: t.name,
+          questions: t.qs.join(", "),
+          marks: t.marks,
+          pct: totalMarks ? Math.round((t.marks / totalMarks) * 100) : 0
+        })),
+        questions: packedQuestions
+      };
+
+      const safeJson = obj => JSON.stringify(obj).replace(/<\/script>/gi, "<\\/script>");
+      const safeAppJs = BUNDLE.appJs.replace(/<\/script>/gi, "<\\/script>");
+      const teacherBannerHtml = cfg.teacherNote
+        ? `<div class="teacher-note-banner"><strong>Teacher Instructions</strong>${escapeHtml(cfg.teacherNote).replace(/\n/g, "<br/>")}</div>`
+        : "";
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>${BUNDLE.stylesCss}</style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">Edexcel</span>
+        <span>${escapeHtml(title)}</span>
+        <span class="ver-pill">${packedQuestions.length} Tasks · ${totalMarks} Marks</span>
+      </div>
+      <div class="controls">
+        ${(cfg.includePlan || cfg.includeWork || cfg.includeModel || cfg.includeMs) ? `<div class="segmented" role="group" aria-label="View mode">
+          <button class="mode-btn active" data-mode="selftest" onclick="setMode('selftest')">Self-Test</button>
+          <button class="mode-btn" data-mode="practice" onclick="setMode('practice')">Guided Practice</button>
+          <button class="mode-btn" data-mode="review" onclick="setMode('review')">Full Review</button>
+          <button class="mode-btn" data-mode="paper" onclick="setMode('paper')">Paper Only</button>
+        </div>` : ""}
+        <div class="segmented" role="group" aria-label="Arabic Tashkeel level">
+          <span class="control-label" style="padding:0 0.35rem 0 0.45rem;">Tashkeel:</span>
+          <button class="tashkeel-btn active" data-tashkeel="full" onclick="setTashkeel('full')">Full</button>
+          <button class="tashkeel-btn" data-tashkeel="partial" onclick="setTashkeel('partial')">Partial</button>
+          <button class="tashkeel-btn" data-tashkeel="off" onclick="setTashkeel('off')">Off</button>
+        </div>
+        <button id="btn-sidebar" class="btn-ghost active" onclick="toggleSidebar()">Sidebar: ON</button>
+        <button id="btn-overview" class="btn-ghost active" onclick="toggleOverview()">Overview: ON</button>
+        ${cfg.includeModel && cfg.includeBandTags ? `<button id="btn-mp" class="btn-ghost active" onclick="toggleMpTags()">Band Tags: ON</button>` : ""}
+        ${(cfg.includePlan || cfg.includeModel || cfg.includeStarters) ? `<button id="btn-trans" class="btn-ghost active" onclick="toggleTranslations()">English: ON</button>` : ""}
+        ${cfg.includeTips ? `<button id="btn-tips" class="btn-ghost active" onclick="toggleTips()">Tips: ON</button>` : ""}
+        ${cfg.includeWork && cfg.allowAnswerDownload ? `<button class="btn-ghost active" onclick="downloadStudentAnswers()" title="Download your notes & Arabic drafts as a .txt file">Download Answers</button>` : ""}
+        <button id="btn-theme" class="btn-ghost btn-icon" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="btn-ghost btn-icon" onclick="window.print()" title="Print / Save as PDF" aria-label="Print / Save as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar no-print" aria-label="Pack navigation">
+      ${cfg.includeRag ? `<div class="side-section">
+        <div class="side-title"><span>My Confidence (RAG)</span><span style="font-family:var(--font-mono); font-weight:500;">Click to filter</span></div>
+        <div class="side-rag-box">
+          <div class="side-rag-grid">
+            <div class="side-rag-stat stat-red" data-rag-filter="red" onclick="filterByRag('red')"><strong id="rag-count-red">0</strong><span>Revise</span></div>
+            <div class="side-rag-stat stat-amber" data-rag-filter="amber" onclick="filterByRag('amber')"><strong id="rag-count-amber">0</strong><span>Review</span></div>
+            <div class="side-rag-stat stat-green" data-rag-filter="green" onclick="filterByRag('green')"><strong id="rag-count-green">0</strong><span>Secure</span></div>
+          </div>
+          <div class="side-rag-actions">
+            <button class="btn-ghost" onclick="openRevisionReport()">Revision Summary</button>
+            <button class="btn-ghost" onclick="clearRag()">Reset</button>
+          </div>
+        </div>
+      </div>` : `<div style="display:none;"><strong id="rag-count-red">0</strong><strong id="rag-count-amber">0</strong><strong id="rag-count-green">0</strong></div>`}
+      <div class="side-section">
+        <div class="side-title"><span>Filter by Theme</span></div>
+        <div id="sidebar-topic-filters" class="topic-filter-list"></div>
+      </div>
+      <div class="side-section">
+        <div class="side-title"><span>Jump to Question</span></div>
+        <nav id="sidebar-q-grid" class="side-q-grid"></nav>
+      </div>
+      <div class="side-section">
+        <div class="side-title"><span>Quick Visibility</span></div>
+        <div class="side-vis-actions">
+          <div class="side-vis-row">
+            <button class="btn-ghost" onclick="setAllLayers(true)">Show All</button>
+            <button class="btn-ghost" onclick="setAllLayers(false)">Hide All</button>
+          </div>
+          ${cfg.includePlan ? `<button id="btn-toggle-all-plan" class="btn-ghost active" onclick="toggleAllLayers('plan')">Show All Planning Guides</button>` : ""}
+          ${cfg.includeWork ? `<button id="btn-toggle-all-work" class="btn-ghost active" onclick="toggleAllLayers('work')">Show All Workspaces</button>` : ""}
+          ${cfg.includeModel ? `<button id="btn-toggle-all-models" class="btn-ghost active" onclick="toggleAllLayers('model')">Show All Model Answers</button>` : ""}
+          ${cfg.includeMs ? `<button id="btn-toggle-all-ms" class="btn-ghost active" onclick="toggleAllLayers('ms')">Show All Mark Schemes</button>` : ""}
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="warm-panel" id="paper-overview">
+        <div class="hero-top">
+          <div>
+            <h1>${escapeHtml(title)}</h1>
+            <p class="warm-sub">${escapeHtml(subtitle)}</p>
+          </div>
+          <div class="paper-badge-right">
+            <strong>${totalMarks} Marks Total</strong>
+            ${packedQuestions.length} Selected Task${packedQuestions.length === 1 ? "" : "s"}
+          </div>
+        </div>
+        <div id="ao-breakdown" class="ao-grid"></div>
+        <table class="topic-table">
+          <thead><tr><th>GCSE Theme</th><th>Tasks</th><th>Weight</th><th>Share</th><th>My Confidence</th></tr></thead>
+          <tbody id="topic-breakdown"></tbody>
+        </table>
+      </section>
+
+      ${teacherBannerHtml}
+
+      <div id="filter-banner" class="filter-banner no-print">
+        <span id="filter-banner-text"></span>
+        <button class="btn-ghost" onclick="clearAllFilters()">Show All Questions</button>
+      </div>
+
+      <div id="questions-root"></div>
+    </main>
+  </div>
+
+  <div id="revision-modal" class="modal-backdrop no-print" onclick="if(event.target===this) closeRevisionReport()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rev-modal-title">
+      <div class="modal-head">
+        <h2 id="rev-modal-title">My Revision Summary — ${escapeHtml(title)}</h2>
+        <div style="display:flex; gap:0.45rem;">
+          <button class="btn-ghost" onclick="window.print()">Print Page</button>
+          <button class="btn-ghost" onclick="closeRevisionReport()">Close</button>
+        </div>
+      </div>
+      <div id="revision-report-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    window.PACK_CONFIG = ${safeJson(cfg)};
+    window.PAPER_DATA = ${safeJson(packData)};
+    window.STARTER_SENTENCES = ${safeJson(prunedStarters)};
+  <\/script>
+  <script>${safeAppJs}<\/script>
+</body>
+</html>`;
+      return { filename: slug + ".html", htmlDoc };
+    }
+
+    function exportSingleFile(previewOnly) {
+      if (!selectedKeys.length) return;
+      const { filename, htmlDoc } = buildSingleFileHtml();
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      if (previewOnly) {
+        window.open(url, "_blank", "noopener");
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
+      } else {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        const toast = document.getElementById("toast");
+        toast.textContent = `Exported ${filename} (${Math.round(blob.size / 1024)} KB)`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+    }
+
+    // Dynamic local paper loader (for testing a newly created paper JS before running build-dist.py)
+    document.getElementById("extra-paper-input").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const prev = window.PAPER_DATA;
+          window.PAPER_DATA = null;
+          new Function(reader.result)();
+          const loaded = window.PAPER_DATA;
+          window.PAPER_DATA = prev;
+          if (!loaded || !loaded.id || !loaded.questions) throw new Error("Not a valid PAPER_DATA file");
+          const existingIdx = BUNDLE.papers.findIndex(p => p.id === loaded.id);
+          if (existingIdx >= 0) BUNDLE.papers[existingIdx] = loaded;
+          else BUNDLE.papers.unshift(loaded);
+          populateYearFilter();
+          renderBank();
+          const toast = document.getElementById("toast");
+          toast.textContent = `Loaded ${loaded.series} (${loaded.code})`;
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2400);
+        } catch (err) {
+          alert("Could not load paper JS: " + err.message);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    function toggleBuilderTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      if (window.ArabicAuthSync) window.ArabicAuthSync.writeGlobalSettings({ theme: next });
+    }
+
+    (function initBuilder() {
+      const s = window.ArabicAuthSync ? window.ArabicAuthSync.readGlobalSettings() : { theme: "light" };
+      document.documentElement.setAttribute("data-theme", s.theme === "dark" ? "dark" : "light");
+      window.addEventListener("gcse-arabic-writing-sync", function (e) {
+        const theme = e && e.detail && e.detail.settings && e.detail.settings.theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      });
+      populateYearFilter();
+      syncSubOptions();
+      renderBank();
+      renderSelected();
+    })();
+  </script>
+</body>
+</html>

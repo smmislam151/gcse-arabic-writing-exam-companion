@@ -7,6 +7,15 @@
   const DATA = window.PAPER_DATA;
   if (!DATA) return;
 
+  const PACK = window.PACK_CONFIG || null;
+  function packAllows(key, fallback = true) {
+    return PACK && typeof PACK[key] === "boolean" ? PACK[key] : fallback;
+  }
+  function packPlanTabAllowed(tab) {
+    if (!PACK || !PACK.planTabs) return true;
+    return Boolean(PACK.planTabs[tab]);
+  }
+
   const RAG_STORAGE = "rag_" + DATA.id;
   const WORK_STORAGE = "work_" + DATA.id;
 
@@ -141,7 +150,17 @@
      3. Render Question Cards (5 Layers: Question, Plan, Workspace, Model, MS)
      -------------------------------------------------------------------------- */
   function renderPlanLayer(q) {
+    if (!packAllows("includePlan") || !q.plan) return "";
     const p = q.plan;
+    const allTabs = [
+      { id: "translation", label: "1. Question Translation" },
+      { id: "task", label: "2. Task &amp; Bullets" },
+      { id: "vocab", label: `3. Topic Vocabulary (${p.vocab.length})` },
+      { id: "grammar", label: "4. Grammar &amp; Sentence Types" },
+      { id: "upgrade", label: "5. Mid → Top Band Upgrade" }
+    ].filter(t => packPlanTabAllowed(t.id));
+    if (!allTabs.length) return "";
+    const firstTab = allTabs[0].id;
     const transRows = (p.questionTranslation || []).map(row => `
       <div class="q-trans-row">
         <span class="q-trans-role">${row.role}</span>
@@ -192,42 +211,38 @@
         </div>
 
         <div class="plan-tabs" role="tablist">
-          <button type="button" class="plan-tab-btn active" onclick="switchPlanTab('${q.id}', 'translation', this)">1. Question Translation</button>
-          <button type="button" class="plan-tab-btn" onclick="switchPlanTab('${q.id}', 'task', this)">2. Task &amp; Bullets</button>
-          <button type="button" class="plan-tab-btn" onclick="switchPlanTab('${q.id}', 'vocab', this)">3. Topic Vocabulary (${p.vocab.length})</button>
-          <button type="button" class="plan-tab-btn" onclick="switchPlanTab('${q.id}', 'grammar', this)">4. Grammar &amp; Sentence Types</button>
-          <button type="button" class="plan-tab-btn" onclick="switchPlanTab('${q.id}', 'upgrade', this)">5. Mid → Top Band Upgrade</button>
+          ${allTabs.map(t => `<button type="button" class="plan-tab-btn${t.id === firstTab ? " active" : ""}" onclick="switchPlanTab('${q.id}', '${t.id}', this)">${t.label}</button>`).join("")}
         </div>
 
-        <div class="plan-panel active" data-plan-panel="translation">
+        <div class="plan-panel${firstTab === "translation" ? " active" : ""}" data-plan-panel="translation"${packPlanTabAllowed("translation") ? "" : " hidden"}>
           <p style="margin:0 0 0.65rem; font-size:0.81rem; color:var(--ink-secondary);">
             Line-by-line English translation of the original exam question so you understand every requirement before planning:
           </p>
           <div class="q-trans-list">${transRows}</div>
         </div>
 
-        <div class="plan-panel" data-plan-panel="task">
+        <div class="plan-panel${firstTab === "task" ? " active" : ""}" data-plan-panel="task"${packPlanTabAllowed("task") ? "" : " hidden"}>
           <p style="margin:0 0 0.7rem; font-size:0.84rem; color:var(--plan-ink);">
             <strong>Register &amp; Style:</strong> ${p.registerGuide}
           </p>
           <div class="plan-grid">${bulletCards}</div>
         </div>
 
-        <div class="plan-panel" data-plan-panel="vocab">
+        <div class="plan-panel${firstTab === "vocab" ? " active" : ""}" data-plan-panel="vocab"${packPlanTabAllowed("vocab") ? "" : " hidden"}>
           <p style="margin:0 0 0.65rem; font-size:0.8rem; color:var(--ink-secondary);">
             Click any Arabic word or phrase below to insert it directly into your <strong>Interactive Workspace</strong> draft.
           </p>
           <div class="vocab-grid">${vocabChips}</div>
         </div>
 
-        <div class="plan-panel" data-plan-panel="grammar">
+        <div class="plan-panel${firstTab === "grammar" ? " active" : ""}" data-plan-panel="grammar"${packPlanTabAllowed("grammar") ? "" : " hidden"}>
           <p style="margin:0 0 0.65rem; font-size:0.8rem; color:var(--ink-secondary);">
             Use a mix of sentence types, connectives, tenses, and Higher-tier structures to unlock the top Linguistic Knowledge &amp; Accuracy band. Click any Arabic example to insert it.
           </p>
           <div class="grammar-list">${grammarCards}</div>
         </div>
 
-        <div class="plan-panel" data-plan-panel="upgrade">
+        <div class="plan-panel${firstTab === "upgrade" ? " active" : ""}" data-plan-panel="upgrade"${packPlanTabAllowed("upgrade") ? "" : " hidden"}>
           <p style="margin:0 0 0.65rem; font-size:0.82rem; color:var(--ink-secondary);">
             Compare how a straightforward response can be upgraded to hit the top mark scheme descriptors:
           </p>
@@ -251,6 +266,7 @@
   }
 
   function renderWorkspaceLayer(q) {
+    if (!packAllows("includeWork")) return "";
     const checkItems = q.workspaceChecklist.map((item, idx) => `
       <label class="check-pill" data-check-wrap="${q.id}-${idx}">
         <input type="checkbox" data-check-q="${q.id}" data-check-idx="${idx}" onchange="onWorkCheckChange('${q.id}', ${idx}, this.checked)" />
@@ -262,21 +278,22 @@
       ? `Target: ${q.wordMin}–${q.wordMax} Arabic words`
       : "Translation — aim for full, accurate meaning";
 
-    const starters = !q.isTranslation
-      ? ((window.STARTER_SENTENCES && window.STARTER_SENTENCES[DATA.id + ":" + q.id]) || q.starterSentences || null)
+    const starters = (!q.isTranslation && packAllows("includeStarters"))
+      ? ((window.STARTER_SENTENCES && (window.STARTER_SENTENCES[DATA.id + ":" + q.id] || (q._originKey && window.STARTER_SENTENCES[q._originKey]))) || q.starterSentences || null)
       : null;
 
     const hasStarters = !!(starters && starters.length);
+    const startersOpen = packAllows("showStartersOpen", true);
 
     const startersToggleHTML = hasStarters
-      ? `<button type="button" class="btn-starters-toggle active no-print" onclick="toggleWorkStarters('${q.id}', this)">✦ Hide Starter Sentences (Ar / En)</button>`
+      ? `<button type="button" class="btn-starters-toggle${startersOpen ? " active" : ""} no-print" onclick="toggleWorkStarters('${q.id}', this)">${startersOpen ? "✦ Hide Starter Sentences (Ar / En)" : "✦ Show Starter Sentences (Ar / En)"}</button>`
       : `<span>Auto-saved locally</span>`;
 
     const bulletTransRows = (q.plan && q.plan.questionTranslation || []).filter(r => /^Bullet\s*\d+/i.test(r.role));
     const planBullets = (q.plan && q.plan.bullets) || [];
 
     const startersHTML = hasStarters ? `
-      <div class="work-starters" id="work-starters-${q.id}">
+      <div class="work-starters${startersOpen ? "" : " hidden"}" id="work-starters-${q.id}">
         <div class="work-starters-hint">Click any starter sentence below to insert it directly into your Arabic draft:</div>
         ${starters.map((group, idx) => {
           const bt = bulletTransRows[idx];
@@ -345,6 +362,7 @@
   }
 
   function renderModelLayer(q) {
+    if (!packAllows("includeModel") || !q.model) return "";
     const paragraphs = q.model.paragraphs.map(p => {
       const tags = (p.tags || []).map(t => `<span class="mp-tag">${t}</span>`).join("");
       return `<p>${arSpan(p.ar)} ${tags}</p>`;
@@ -370,15 +388,15 @@
           <span>${q.marks} / ${q.marks} marks · ~${q.model.wordCount} Arabic words</span>
         </div>
         <div class="model-ar-card">${paragraphs}</div>
-        <div class="en-translation">
+        ${packAllows("includeModelEn") ? `<div class="en-translation">
           <strong>English Translation:</strong> ${q.model.enTranslation}
-        </div>
-        <div class="model-lbl-bar no-print">
+        </div>` : ""}
+        ${packAllows("includeModelLbl") ? `<div class="model-lbl-bar no-print">
           <button type="button" class="btn-ghost" onclick="toggleModelLineByLine('${q.id}', this)">Show Line-by-Line Arabic / English</button>
         </div>
         <div class="model-lbl-wrap hidden" id="model-lbl-${q.id}">
           <div class="q-trans-list">${lblRows}</div>
-        </div>
+        </div>` : ""}
         <div class="model-meta-strip">
           <span>${q.model.bandNote}</span>
         </div>
@@ -387,6 +405,7 @@
   }
 
   function renderMarkSchemeLayer(q) {
+    if (!packAllows("includeMs") || !q.markScheme) return "";
     const gridsHTML = q.markScheme.grids.map(g => `
       <div class="ms-grid-title">${g.title}</div>
       <table class="rubric-table">
@@ -521,12 +540,12 @@
             <span class="tag">${q.type}</span>
             <span class="tag">${q.topicCode} ${q.topicName}</span>
           </div>
-          <div class="rag-control" role="group" aria-label="Confidence for ${q.label}">
+          ${packAllows("includeRag") ? `<div class="rag-control" role="group" aria-label="Confidence for ${q.label}">
             <span class="rag-label">Confidence:</span>
             <button class="rag-btn" data-rag="red" onclick="setRag('${q.id}','red')">Revise</button>
             <button class="rag-btn" data-rag="amber" onclick="setRag('${q.id}','amber')">Review</button>
             <button class="rag-btn" data-rag="green" onclick="setRag('${q.id}','green')">Secure</button>
-          </div>
+          </div>` : ""}
         </div>
 
         <div class="q-section">
@@ -536,17 +555,25 @@
           </div>
         </div>
 
-        <div class="layer-toggles">
-          <button class="btn-reveal open-plan" data-toggle-layer="plan" onclick="toggleLayer('${q.id}','plan', this)">Hide Plan &amp; Vocab</button>
-          <button class="btn-reveal open-work" data-toggle-layer="work" onclick="toggleLayer('${q.id}','work', this)">Hide Workspace</button>
-          <button class="btn-reveal open-model" data-toggle-layer="model" onclick="toggleLayer('${q.id}','model', this)">Hide Model Answer</button>
-          <button class="btn-reveal open-ms" data-toggle-layer="ms" onclick="toggleLayer('${q.id}','ms', this)">Hide Mark Scheme</button>
-        </div>
-
-        ${renderPlanLayer(q)}
-        ${renderWorkspaceLayer(q)}
-        ${renderModelLayer(q)}
-        ${renderMarkSchemeLayer(q)}
+        ${(() => {
+          const planHtml = renderPlanLayer(q);
+          const workHtml = renderWorkspaceLayer(q);
+          const modelHtml = renderModelLayer(q);
+          const msHtml = renderMarkSchemeLayer(q);
+          const btns = [
+            planHtml ? `<button class="btn-reveal open-plan" data-toggle-layer="plan" onclick="toggleLayer('${q.id}','plan', this)">Hide Plan &amp; Vocab</button>` : "",
+            workHtml ? `<button class="btn-reveal open-work" data-toggle-layer="work" onclick="toggleLayer('${q.id}','work', this)">Hide Workspace</button>` : "",
+            modelHtml ? `<button class="btn-reveal open-model" data-toggle-layer="model" onclick="toggleLayer('${q.id}','model', this)">Hide Model Answer</button>` : "",
+            msHtml ? `<button class="btn-reveal open-ms" data-toggle-layer="ms" onclick="toggleLayer('${q.id}','ms', this)">Hide Mark Scheme</button>` : ""
+          ].filter(Boolean);
+          return `
+            ${btns.length ? `<div class="layer-toggles">${btns.join("")}</div>` : ""}
+            ${planHtml}
+            ${workHtml}
+            ${modelHtml}
+            ${msHtml}
+          `;
+        })()}
       </article>
     `;
   });
@@ -766,8 +793,9 @@
     document.querySelectorAll(".question-card").forEach(card => {
       const el = card.querySelector(`[data-layer="${layer}"]`);
       const toggles = card.querySelector(".layer-toggles");
-      toggles.style.display = "flex";
-      const btn = toggles.querySelector(`[data-toggle-layer="${layer}"]`);
+      if (!el) return;
+      if (toggles) toggles.style.display = "flex";
+      const btn = toggles ? toggles.querySelector(`[data-toggle-layer="${layer}"]`) : null;
       el.classList.toggle("hidden", shouldHide);
       if (btn) {
         btn.classList.toggle(cfg.cls, !shouldHide);
@@ -780,7 +808,8 @@
   window.toggleLayer = function (qId, layer, btn) {
     const cfg = LAYER_LABELS[layer];
     const card = document.querySelector(`.question-card[data-q="${qId}"]`);
-    const el = card.querySelector(`[data-layer="${layer}"]`);
+    const el = card ? card.querySelector(`[data-layer="${layer}"]`) : null;
+    if (!el) return;
     const isHidden = el.classList.toggle("hidden");
     if (btn) {
       btn.classList.toggle(cfg.cls, !isHidden);
@@ -798,12 +827,13 @@
         mode === "practice" ? { plan: true,  work: true,  model: false, ms: false } :
                               { plan: false, work: false, model: false, ms: false };
 
-      toggles.style.display = mode === "paper" ? "none" : "flex";
+      if (toggles) toggles.style.display = mode === "paper" ? "none" : "flex";
 
       Object.keys(LAYER_LABELS).forEach(layer => {
         const cfg = LAYER_LABELS[layer];
         const el = card.querySelector(`[data-layer="${layer}"]`);
-        const btn = toggles.querySelector(`[data-toggle-layer="${layer}"]`);
+        if (!el) return;
+        const btn = toggles ? toggles.querySelector(`[data-toggle-layer="${layer}"]`) : null;
         const vis = showMap[layer];
         el.classList.toggle("hidden", !vis);
         if (btn) {
@@ -1111,7 +1141,56 @@
     }
   }
 
-  applyGlobalSettingsToUI(getGlobalSettings());
+  window.downloadStudentAnswers = function () {
+    const work = loadWork();
+    const lines = [
+      (DATA.title || "GCSE Arabic Writing Pack"),
+      "Exported: " + new Date().toLocaleString(),
+      "============================================================",
+      ""
+    ];
+    DATA.questions.forEach(q => {
+      const entry = work[q.id] || {};
+      const draft = (entry.draft || "").trim();
+      const notes = (entry.notes || "").trim();
+      const wc = countArabicWords(draft);
+      lines.push(`${q.label} — ${q.englishTitle} (${q.marks} marks)`);
+      lines.push(`Word count: ${wc} Arabic words`);
+      if (notes) {
+        lines.push("Plan Notes:");
+        lines.push(notes);
+      }
+      lines.push("Arabic Draft:");
+      lines.push(draft || "[No draft written yet]");
+      lines.push("------------------------------------------------------------");
+      lines.push("");
+    });
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = (DATA.id || "arabic-answers") + "-answers.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Downloaded your answers (.txt)");
+  };
+
+  const initialSettings = Object.assign({}, getGlobalSettings());
+  if (PACK) {
+    if (PACK.defaultTashkeel) initialSettings.tashkeel = PACK.defaultTashkeel;
+    if (PACK.defaultViewMode) initialSettings.viewMode = PACK.defaultViewMode;
+    if (typeof PACK.showSidebar === "boolean") initialSettings.sidebarHidden = !PACK.showSidebar;
+    if (typeof PACK.showOverview === "boolean") initialSettings.overviewHidden = !PACK.showOverview;
+    if (PACK.includeBandTags === false) initialSettings.hideMpTags = true;
+    if (PACK.includeTips === false) initialSettings.hideTips = true;
+    if (PACK.lockTashkeel) {
+      document.querySelectorAll(".tashkeel-btn").forEach(b => { b.disabled = true; b.style.opacity = "0.55"; b.style.cursor = "not-allowed"; });
+    }
+  }
+
+  applyGlobalSettingsToUI(initialSettings);
   restoreAllWork();
   refreshRagUI();
 
