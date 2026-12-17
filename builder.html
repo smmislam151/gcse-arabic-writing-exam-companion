@@ -432,6 +432,7 @@
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-rag" checked /> RAG Confidence</label>
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-inc-sidebar" checked onchange="syncSubOptions()" /> Left Sidebar</label>
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-inc-overview" checked onchange="syncSubOptions()" /> Paper Overview</label>
+              <label class="b-check b-opt-parent" title="Include or exclude exam choice notes such as 'Choose either Question 1(a) or 1(b)...'"><input type="checkbox" id="opt-inc-descriptor" checked /> Question Descriptor</label>
             </div>
           </div>
         </div>
@@ -667,7 +668,7 @@
     function applyPreset(name) {
       const set = (id, val) => { document.getElementById(id).checked = val; };
       if (name === "full") {
-        ["opt-plan","opt-work","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview",
+        ["opt-plan","opt-work","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview","opt-inc-descriptor",
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-starters","opt-starters-open","opt-dl-answers","opt-model-en","opt-model-lbl","opt-band-tags","opt-sidebar","opt-overview"
         ].forEach(id => set(id, true));
@@ -679,12 +680,12 @@
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-starters","opt-starters-open","opt-dl-answers","opt-sidebar","opt-overview"
         ].forEach(id => set(id, true));
-        ["opt-model","opt-ms","opt-model-en","opt-model-lbl","opt-band-tags","opt-lock-tashkeel"].forEach(id => set(id, false));
+        ["opt-model","opt-ms","opt-inc-descriptor","opt-model-en","opt-model-lbl","opt-band-tags","opt-lock-tashkeel"].forEach(id => set(id, false));
         document.getElementById("opt-tashkeel").value = "full";
         document.getElementById("opt-mode").value = "practice";
       } else if (name === "exam") {
         ["opt-work","opt-dl-answers","opt-lock-tashkeel"].forEach(id => set(id, true));
-        ["opt-plan","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview","opt-starters","opt-starters-open","opt-sidebar","opt-overview",
+        ["opt-plan","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview","opt-inc-descriptor","opt-starters","opt-starters-open","opt-sidebar","opt-overview",
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-model-en","opt-model-lbl","opt-band-tags"
         ].forEach(id => set(id, false));
@@ -717,6 +718,7 @@
         includeRag: document.getElementById("opt-rag").checked,
         includeSidebar: document.getElementById("opt-inc-sidebar").checked,
         includeOverview: document.getElementById("opt-inc-overview").checked,
+        includeDescriptor: document.getElementById("opt-inc-descriptor").checked,
         defaultTashkeel: document.getElementById("opt-tashkeel").value,
         lockTashkeel: document.getElementById("opt-lock-tashkeel").checked,
         defaultViewMode: document.getElementById("opt-mode").value,
@@ -762,6 +764,7 @@
         if (!cfg.includePlan) delete q.plan;
         if (!cfg.includeModel) delete q.model;
         if (!cfg.includeMs) delete q.markScheme;
+        if (!cfg.includeDescriptor) delete q.choiceNote;
         if (cfg.includeWork && cfg.includeStarters && BUNDLE.starters[originKey]) {
           prunedStarters[`${packId}:${q.id}`] = BUNDLE.starters[originKey];
         }
