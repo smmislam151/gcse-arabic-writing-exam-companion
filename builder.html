@@ -430,6 +430,8 @@
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-ms" checked /> Official Mark Scheme</label>
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-tips" checked /> Examiner Tips</label>
               <label class="b-check b-opt-parent"><input type="checkbox" id="opt-rag" checked /> RAG Confidence</label>
+              <label class="b-check b-opt-parent"><input type="checkbox" id="opt-inc-sidebar" checked onchange="syncSubOptions()" /> Left Sidebar</label>
+              <label class="b-check b-opt-parent"><input type="checkbox" id="opt-inc-overview" checked onchange="syncSubOptions()" /> Paper Overview</label>
             </div>
           </div>
         </div>
@@ -456,8 +458,8 @@
 
         <div class="b-checks" style="margin-top:0.65rem;">
           <label class="b-check"><input type="checkbox" id="opt-lock-tashkeel" /> Lock Tashkeel</label>
-          <label class="b-check"><input type="checkbox" id="opt-sidebar" checked /> Show Sidebar</label>
-          <label class="b-check"><input type="checkbox" id="opt-overview" checked /> Show Overview</label>
+          <label class="b-check" id="wrap-show-sidebar"><input type="checkbox" id="opt-sidebar" checked /> Show Sidebar</label>
+          <label class="b-check" id="wrap-show-overview"><input type="checkbox" id="opt-overview" checked /> Show Overview</label>
           <label class="b-check" id="wrap-starters-open"><input type="checkbox" id="opt-starters-open" checked /> Show Starter Sentences</label>
         </div>
       </div>
@@ -498,7 +500,7 @@
 
     function classifyTask(q) {
       if (q.isTranslation) return "translation";
-      if (q.photo || (q.wordMax && q.wordMax <= 35)) return "photo";
+      if (q.photoSrc || (q.photo && q.photo.src) || (q.wordMax && q.wordMax <= 35)) return "photo";
       if (q.wordMax && q.wordMax <= 55) return "short";
       if (q.wordMax && q.wordMax <= 100) return "medium";
       return "extended";
@@ -651,15 +653,21 @@
       document.getElementById("sub-plan").style.display = document.getElementById("opt-plan").checked ? "flex" : "none";
       document.getElementById("sub-work").style.display = document.getElementById("opt-work").checked ? "flex" : "none";
       document.getElementById("sub-model").style.display = document.getElementById("opt-model").checked ? "flex" : "none";
-      const hasStarters = document.getElementById("opt-starters").checked;
+      const hasStarters = document.getElementById("opt-work").checked && document.getElementById("opt-starters").checked;
       document.getElementById("opt-starters-open").disabled = !hasStarters;
       document.getElementById("wrap-starters-open").style.opacity = hasStarters ? "1" : "0.45";
+      const hasSidebar = document.getElementById("opt-inc-sidebar").checked;
+      document.getElementById("opt-sidebar").disabled = !hasSidebar;
+      document.getElementById("wrap-show-sidebar").style.opacity = hasSidebar ? "1" : "0.45";
+      const hasOverview = document.getElementById("opt-inc-overview").checked;
+      document.getElementById("opt-overview").disabled = !hasOverview;
+      document.getElementById("wrap-show-overview").style.opacity = hasOverview ? "1" : "0.45";
     }
 
     function applyPreset(name) {
       const set = (id, val) => { document.getElementById(id).checked = val; };
       if (name === "full") {
-        ["opt-plan","opt-work","opt-model","opt-ms","opt-tips","opt-rag",
+        ["opt-plan","opt-work","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview",
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-starters","opt-starters-open","opt-dl-answers","opt-model-en","opt-model-lbl","opt-band-tags","opt-sidebar","opt-overview"
         ].forEach(id => set(id, true));
@@ -667,7 +675,7 @@
         document.getElementById("opt-tashkeel").value = "full";
         document.getElementById("opt-mode").value = "selftest";
       } else if (name === "homework") {
-        ["opt-plan","opt-work","opt-tips","opt-rag",
+        ["opt-plan","opt-work","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview",
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-starters","opt-starters-open","opt-dl-answers","opt-sidebar","opt-overview"
         ].forEach(id => set(id, true));
@@ -676,7 +684,7 @@
         document.getElementById("opt-mode").value = "practice";
       } else if (name === "exam") {
         ["opt-work","opt-dl-answers","opt-lock-tashkeel"].forEach(id => set(id, true));
-        ["opt-plan","opt-model","opt-ms","opt-tips","opt-rag","opt-starters","opt-starters-open","opt-sidebar","opt-overview",
+        ["opt-plan","opt-model","opt-ms","opt-tips","opt-rag","opt-inc-sidebar","opt-inc-overview","opt-starters","opt-starters-open","opt-sidebar","opt-overview",
          "opt-tab-translation","opt-tab-task","opt-tab-vocab","opt-tab-grammar","opt-tab-upgrade",
          "opt-model-en","opt-model-lbl","opt-band-tags"
         ].forEach(id => set(id, false));
@@ -707,6 +715,8 @@
         includeMs: document.getElementById("opt-ms").checked,
         includeTips: document.getElementById("opt-tips").checked,
         includeRag: document.getElementById("opt-rag").checked,
+        includeSidebar: document.getElementById("opt-inc-sidebar").checked,
+        includeOverview: document.getElementById("opt-inc-overview").checked,
         defaultTashkeel: document.getElementById("opt-tashkeel").value,
         lockTashkeel: document.getElementById("opt-lock-tashkeel").checked,
         defaultViewMode: document.getElementById("opt-mode").value,
@@ -741,6 +751,9 @@
         q.groupSub = `${item.q.type} · ${item.q.marks} marks`;
 
         // Inline base64 photo if present
+        if (q.photoSrc && BUNDLE.assetsBase64[q.photoSrc]) {
+          q.photoSrc = BUNDLE.assetsBase64[q.photoSrc];
+        }
         if (q.photo && q.photo.src && BUNDLE.assetsBase64[q.photo.src]) {
           q.photo.src = BUNDLE.assetsBase64[q.photo.src];
         }
@@ -808,7 +821,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>${BUNDLE.stylesCss}</style>
 </head>
-<body>
+<body${!cfg.includeSidebar ? ' class="sidebar-hidden"' : ""}>
   <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -829,8 +842,8 @@
           <button class="tashkeel-btn" data-tashkeel="partial" onclick="setTashkeel('partial')">Partial</button>
           <button class="tashkeel-btn" data-tashkeel="off" onclick="setTashkeel('off')">Off</button>
         </div>
-        <button id="btn-sidebar" class="btn-ghost active" onclick="toggleSidebar()">Sidebar: ON</button>
-        <button id="btn-overview" class="btn-ghost active" onclick="toggleOverview()">Overview: ON</button>
+        ${cfg.includeSidebar ? `<button id="btn-sidebar" class="btn-ghost active" onclick="toggleSidebar()">Sidebar: ON</button>` : ""}
+        ${cfg.includeOverview ? `<button id="btn-overview" class="btn-ghost active" onclick="toggleOverview()">Overview: ON</button>` : ""}
         ${cfg.includeModel && cfg.includeBandTags ? `<button id="btn-mp" class="btn-ghost active" onclick="toggleMpTags()">Band Tags: ON</button>` : ""}
         ${(cfg.includePlan || cfg.includeModel || cfg.includeStarters) ? `<button id="btn-trans" class="btn-ghost active" onclick="toggleTranslations()">English: ON</button>` : ""}
         ${cfg.includeTips ? `<button id="btn-tips" class="btn-ghost active" onclick="toggleTips()">Tips: ON</button>` : ""}
@@ -847,7 +860,7 @@
   </header>
 
   <div class="docs-shell">
-    <aside class="docs-sidebar no-print" aria-label="Pack navigation">
+    ${cfg.includeSidebar ? `<aside class="docs-sidebar no-print" aria-label="Pack navigation">
       ${cfg.includeRag ? `<div class="side-section">
         <div class="side-title"><span>My Confidence (RAG)</span><span style="font-family:var(--font-mono); font-weight:500;">Click to filter</span></div>
         <div class="side-rag-box">
@@ -861,7 +874,7 @@
             <button class="btn-ghost" onclick="clearRag()">Reset</button>
           </div>
         </div>
-      </div>` : `<div style="display:none;"><strong id="rag-count-red">0</strong><strong id="rag-count-amber">0</strong><strong id="rag-count-green">0</strong></div>`}
+      </div>` : ""}
       <div class="side-section">
         <div class="side-title"><span>Filter by Theme</span></div>
         <div id="sidebar-topic-filters" class="topic-filter-list"></div>
@@ -883,10 +896,10 @@
           ${cfg.includeMs ? `<button id="btn-toggle-all-ms" class="btn-ghost active" onclick="toggleAllLayers('ms')">Show All Mark Schemes</button>` : ""}
         </div>
       </div>
-    </aside>
+    </aside>` : ""}
 
     <main>
-      <section class="warm-panel" id="paper-overview">
+      ${cfg.includeOverview ? `<section class="warm-panel" id="paper-overview">
         <div class="hero-top">
           <div>
             <h1>${escapeHtml(title)}</h1>
@@ -902,7 +915,7 @@
           <thead><tr><th>GCSE Theme</th><th>Tasks</th><th>Weight</th><th>Share</th><th>My Confidence</th></tr></thead>
           <tbody id="topic-breakdown"></tbody>
         </table>
-      </section>
+      </section>` : ""}
 
       ${teacherBannerHtml}
 

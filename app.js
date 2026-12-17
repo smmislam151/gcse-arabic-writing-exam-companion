@@ -102,7 +102,9 @@
   /* --------------------------------------------------------------------------
      1. Render Overview: Skill/AO Cards & Theme/Question Breakdown Table
      -------------------------------------------------------------------------- */
-  document.getElementById("ao-breakdown").innerHTML = DATA.aoBreakdown.map(a => `
+  const aoEl = document.getElementById("ao-breakdown");
+  if (aoEl) {
+    aoEl.innerHTML = DATA.aoBreakdown.map(a => `
     <div class="ao-card">
       <div class="ao-head">
         <span>${a.label}</span>
@@ -112,8 +114,11 @@
       <div class="ao-sub">${a.sub}</div>
     </div>
   `).join("");
+  }
 
-  document.getElementById("topic-breakdown").innerHTML = DATA.topicBreakdown.map(t => `
+  const topicEl = document.getElementById("topic-breakdown");
+  if (topicEl) {
+    topicEl.innerHTML = DATA.topicBreakdown.map(t => `
     <tr data-topic="${t.code}">
       <td><span class="topic-code">${t.code}</span><strong>${t.name}</strong></td>
       <td class="mono-cell">${t.questions}</td>
@@ -124,12 +129,14 @@
       </td>
     </tr>
   `).join("");
+  }
 
   /* --------------------------------------------------------------------------
      2. Render Sidebar Topic Filters & Question Jump Grid
      -------------------------------------------------------------------------- */
   const topicFilterEl = document.getElementById("sidebar-topic-filters");
-  topicFilterEl.innerHTML = `
+  if (topicFilterEl) {
+    topicFilterEl.innerHTML = `
     <button class="topic-filter-btn active" data-topic="ALL" onclick="filterByTopic('ALL')">
       <span>All Questions</span><span class="tf-marks">${DATA.totalMarks}m</span>
     </button>
@@ -139,12 +146,16 @@
       </button>
     `).join("")}
   `;
+  }
 
-  document.getElementById("sidebar-q-grid").innerHTML = DATA.questions.map(q => `
+  const sideQGridEl = document.getElementById("sidebar-q-grid");
+  if (sideQGridEl) {
+    sideQGridEl.innerHTML = DATA.questions.map(q => `
     <a class="side-q-link" href="#${q.id}" data-qid="${q.id}" title="Jump to ${q.label}: ${q.englishTitle}">
       ${q.shortLabel}<span class="q-dot"></span>
     </a>
   `).join("");
+  }
 
   /* --------------------------------------------------------------------------
      3. Render Question Cards (5 Layers: Question, Plan, Workspace, Model, MS)
@@ -948,9 +959,12 @@
       if (val === "green") g++;
     });
 
-    document.getElementById("rag-count-red").textContent = r;
-    document.getElementById("rag-count-amber").textContent = a;
-    document.getElementById("rag-count-green").textContent = g;
+    const rEl = document.getElementById("rag-count-red");
+    const aEl = document.getElementById("rag-count-amber");
+    const gEl = document.getElementById("rag-count-green");
+    if (rEl) rEl.textContent = r;
+    if (aEl) aEl.textContent = a;
+    if (gEl) gEl.textContent = g;
 
     DATA.topicBreakdown.forEach(t => {
       const cell = document.getElementById("topic-rag-" + t.code.replace(/[^a-zA-Z0-9]/g, "-"));
@@ -1181,8 +1195,10 @@
   if (PACK) {
     if (PACK.defaultTashkeel) initialSettings.tashkeel = PACK.defaultTashkeel;
     if (PACK.defaultViewMode) initialSettings.viewMode = PACK.defaultViewMode;
-    if (typeof PACK.showSidebar === "boolean") initialSettings.sidebarHidden = !PACK.showSidebar;
-    if (typeof PACK.showOverview === "boolean") initialSettings.overviewHidden = !PACK.showOverview;
+    if (PACK.includeSidebar === false) initialSettings.sidebarHidden = true;
+    else if (typeof PACK.showSidebar === "boolean") initialSettings.sidebarHidden = !PACK.showSidebar;
+    if (PACK.includeOverview === false) initialSettings.overviewHidden = true;
+    else if (typeof PACK.showOverview === "boolean") initialSettings.overviewHidden = !PACK.showOverview;
     if (PACK.includeBandTags === false) initialSettings.hideMpTags = true;
     if (PACK.includeTips === false) initialSettings.hideTips = true;
     if (PACK.lockTashkeel) {
